@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Login">
+
+    <!-- Основной вертикальный контейнер для всех элементов -->
+    <LinearLayout
+        android:id="@+id/login_container"
+        android:layout_width="350dp"
+        android:layout_height="630dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="100dp"
+        android:layout_marginEnd="20dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Заголовок "Войдите в аккаунт" -->
+        <TextView
+            android:id="@+id/login_title"
+            android:layout_width="319dp"
+            android:layout_height="47dp"
+            android:layout_marginTop="0dp"
+            android:gravity="center"
+            android:text="@string/log_in"
+            android:textColor="#2A1246"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- Подзаголовок -->
+        <TextView
+            android:id="@+id/login_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="@string/data_in"
+            android:textColor="#667085"
+            android:textSize="16sp" />
+
+
+        <!-- Электронная почта -->
+        <TextView
+            android:id="@+id/email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="90dp"
+            android:text="@string/email"
+            android:textColor="#404040"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/email_input"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/rounded_input"
+            android:hint="@string/email_input"
+            android:inputType="textEmailAddress"
+            android:autofillHints="emailAddress"
+            android:padding="10dp"
+            android:textColorHint="#667085"
+            android:textSize="18sp" />
+
+        <!-- Пароль -->
+        <TextView
+            android:id="@+id/password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="16dp"
+            android:text="@string/password"
+            android:textColor="#404040"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/password_input"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/rounded_input"
+            android:hint="@string/password_input"
+            android:inputType="textPassword"
+            android:autofillHints="password"
+            android:drawableEnd="@drawable/ic_visibility_off"
+            android:textColorHint="#667085"
+            android:textSize="18sp"
+            android:paddingStart="10dp"
+            android:paddingEnd="20dp"
+            android:drawablePadding="12dp"/>
+
+        <!-- Забыли пароль? -->
+        <TextView
+            android:id="@+id/forgot_password"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:layout_gravity="end"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/forgot"
+            android:textColor="#2A1246"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- Кнопка Войти -->
+        <android.widget.Button
+            android:id="@+id/login_button"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/rounded_button"
+            android:backgroundTint="#2A1246"
+            android:text="@string/login"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+
+        <!-- Кнопка Войти через Google -->
+        <android.widget.Button
+            android:id="@+id/login_google_button"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/rounded_button_white"
+            android:drawableStart="@drawable/social_icon"
+            android:gravity="center_vertical"
+            android:text="@string/login_with"
+            android:textAllCaps="false"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            android:paddingStart="100dp"
+            android:paddingEnd="20dp"
+            android:drawablePadding="12dp"/>
+
+        <!-- Зарегистрироваться -->
+        <TextView
+            android:id="@+id/register_link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="45dp"
+            android:fontFamily="@font/montserrat_medium"
+            android:text="@string/register"
+            android:textColor="#7A7A7A" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

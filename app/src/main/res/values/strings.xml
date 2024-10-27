@@ -1,0 +1,82 @@
+<resources>
+    <!-- сплэш -->
+    <string name="splash">Иконка приложения</string>
+    <string name="app_name">NextDrive</string>
+    <string name="splash_text">Поможем найти твою следующую поездку</string>
+    <!-- нет соединения -->
+    <string name="no_connect_photo">Нет подключения</string>
+    <string name="no_connect_text">Нет подключения к интернету</string>
+    <string name="no_connect_text_down">Проверьте подключение и повторите попытку</string>
+    <string name="no_connect_btn_txt">Повторить попытку</string>
+    <!-- точки онбординга -->
+    <string name="point_1">Первая точка</string>
+    <string name="point_2">Вторая точка</string>
+    <string name="point_3">Третья очка</string>
+    <!-- онбоардинг 1 -->
+    <string name="onboarding_image_description">Первая фотография</string>
+    <string name="onboarding_headline">Аренда автомобилей</string>
+    <string name="onboarding_down">Открой для себя удобный и доступный способ передвижения</string>
+    <string name="next">Далее</string>
+    <string name="skip">Пропустить</string>
+    <!-- онбоардинг 2 -->
+    <string name="onboarding_2_image_description">Вторая фотография</string>
+    <string name="onboarding_2_headline">Безопасно и удобно</string>
+    <string name="onboarding_2_down">Арендуй автомобиль и наслаждайся его удобством</string>
+    <!-- онбоардинг 3 -->
+    <string name="go_on">Поехали</string>
+    <string name="onboarding_3_image_description">Третья фотография</string>
+    <string name="onboarding_3_headline">Лучшие предложения</string>
+    <string name="onboarding_3_down">Выбирай понравившееся среди сотен доступных автомобилей</string>
+    <!-- ауторизация -->
+    <string name="login">Войти</string>
+    <string name="register">Зарегистрироваться</string>
+    <!-- вход -->
+    <string name="log_in">Войдите в аккаунт</string>
+    <string name="data_in">Пожалуйста, введите свои данные</string>
+    <string name="email">Электронная почта</string>
+    <string name="email_input">Введите электронную почту</string>
+    <string name="password">Пароль</string>
+    <string name="password_input">Введите пароль</string>
+    <string name="forgot">Забыли пароль?</string>
+    <string name="login_with">Войти через Google</string>
+
+
+    <!-- регистрация 1 -->
+    <string name="create_pass">Придумайте пароль</string>
+    <string name="repeat_pass">Повторите пароль</string>
+    <string name="agreement">Я согласен с условиями обслуживания и политикой конфиденциальности</string>
+
+    <!-- регистрация 2 -->
+    <string name="second_name">Фамилия</string>
+    <string name="second_name_input">Введите фамилию</string>
+    <string name="first_name">Имя</string>
+    <string name="first_name_input">Введите имя</string>
+    <string name="third_name">Отчество</string>
+    <string name="third_name_input">Введите отчество</string>
+    <string name="birthday">Дата рождения</string>
+    <string name="gender">Пол</string>
+    <string name="male">Мужской</string>
+    <string name="female">Женский</string>
+        <!-- регистрация 3 -->
+    <string name="come_back">Вернуться назад</string>
+    <string name="create_ac">Создать аккаунт</string>
+    <string name="photo_prof">Фото профиля</string>
+    <string name="add_photo">Добавить фото</string>
+    <string name="add_photo_text">Добавление фотографии поможет владельцам и арендаторам узнать друг друга, когда они будут забирать машину</string>
+    <string name="DL_num_text">Номер водительского удостоверения</string>
+    <string name="DL_num">0000000000</string>
+    <string name="issue_date_text">Дата выдачи</string>
+    <string name="issue_date">DD/MM/YYYY</string>
+    <string name="load_photo_DL">Загрузите фото ВУ</string>
+    <string name="load_photo">Загрузите фото</string>
+    <string name="load_photo_passport">Загрузите фото паспорта</string>
+
+
+    <!-- успешная регистрация текст -->
+    <string name="con_text_long">Вы успешно зарегистрировались. Обработка ваших персональных данных займёт около двух часов. Спасибо за ожидание.</string>
+    <string name="con_text">Поздравляем</string>
+    <string name="con_title">Пользуйтесь с удовольствием</string>
+    <string name="con_img">Картика чек поинт</string>
+
+
+</resources>

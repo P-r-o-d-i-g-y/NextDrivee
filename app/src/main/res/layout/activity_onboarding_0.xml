@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Onboarding">
+
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="481dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/skip_text"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.469" />
+
+
+    <LinearLayout
+        android:id="@+id/container"
+        android:layout_width="311dp"
+        android:layout_height="52dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_marginTop="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.63"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/viewPager">
+
+        <!-- Индикаторы страниц -->
+        <LinearLayout
+            android:contentDescription="@string/onboarding_image_description"
+            android:id="@+id/pager_indicator"
+            android:layout_width="82dp"
+            android:layout_height="30dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <!-- Индикаторы страниц -->
+            <ImageView
+                android:id="@+id/indicator1"
+                android:contentDescription="@string/point_1"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_margin="4dp"
+                android:src="@drawable/indicator_active" />
+
+            <ImageView
+                android:id="@+id/indicator2"
+                android:contentDescription="@string/point_2"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_margin="4dp"
+                android:src="@drawable/indicator_inactive" />
+
+            <ImageView
+                android:id="@+id/indicator3"
+                android:contentDescription="@string/point_3"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_margin="4dp"
+                android:src="@drawable/indicator_inactive" />
+        </LinearLayout>
+
+        <!-- Кнопка Далее -->
+        <android.widget.Button
+            android:id="@+id/button_next"
+            android:layout_width="141dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="50dp"
+            android:background="@drawable/rounded_button"
+            android:backgroundTint="#2A1246"
+            android:text="@string/next"
+            android:textColor="@android:color/white" /> <!-- добавляем отступ между индикатором и кнопкой -->
+
+    </LinearLayout>
+
+    <android.widget.Button
+        android:id="@+id/skip_text"
+        android:layout_width="107dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="124dp"
+        android:layout_marginEnd="36dp"
+        android:background="@android:color/transparent"
+        android:text="@string/skip"
+        android:textColor="#7A7A7A"
+        app:layout_constraintBottom_toTopOf="@+id/viewPager"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
