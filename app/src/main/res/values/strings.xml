@@ -57,7 +57,7 @@
     <string name="gender">Пол</string>
     <string name="male">Мужской</string>
     <string name="female">Женский</string>
-        <!-- регистрация 3 -->
+    <!-- регистрация 3 -->
     <string name="come_back">Вернуться назад</string>
     <string name="create_ac">Создать аккаунт</string>
     <string name="photo_prof">Фото профиля</string>
@@ -77,6 +77,8 @@
     <string name="con_text">Поздравляем</string>
     <string name="con_title">Пользуйтесь с удовольствием</string>
     <string name="con_img">Картика чек поинт</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 
 </resources>

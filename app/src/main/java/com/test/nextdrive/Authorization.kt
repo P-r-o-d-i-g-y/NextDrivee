@@ -74,7 +74,7 @@ class Authorization : AppCompatActivity() {
         // Устанавливаем обработчик нажатия на кнопку
         loginButton.setOnClickListener {
             // Переход на другую активность
-            val intent = Intent(this, Login::class.java)
+            val intent = Intent(this, Settings::class.java)
             startActivity(intent)
         }
         // Обработка нажатия на кнопку "Зарегистрироваться"
