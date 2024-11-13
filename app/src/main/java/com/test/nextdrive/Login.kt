@@ -83,7 +83,9 @@ class Login : AppCompatActivity() {
             // Если все поля валидны, можно выполнить дальнейшие действия
             if (isValid) {
                 Toast.makeText(this, "Успешный вход", Toast.LENGTH_SHORT).show()
-                // Выполните здесь переход на другое Activity или логику входа
+                // Переход на Settings
+                val intent = Intent(this, Settings::class.java)
+                startActivity(intent)
             } else {
                 Toast.makeText(this, "Заполните корректно все поля", Toast.LENGTH_SHORT).show()
             }
