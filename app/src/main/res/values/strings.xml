@@ -77,8 +77,28 @@
     <string name="con_text">Поздравляем</string>
     <string name="con_title">Пользуйтесь с удовольствием</string>
     <string name="con_img">Картика чек поинт</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- фрагмент настройки текст -->
+    <string name="setting_title_text">Настройки</string>
+    <string name="arrow_descript">Arrow Icon</string>
+    <string name="user_av_descript">User Avatar</string>
+    <string name="user_name">Иван Иванов</string>
+    <string name="user_mail">ivan@mtuci.ru</string>
+    <string name="reservation_descript">Reservation Icon</string>
+    <string name="reservation_text">Мои бронирования</string>
+    <string name="brightness_descript">Brightness Icon</string>
+    <string name="brightness_text">Тема</string>
+    <string name="notification_descript">Notification Icon</string>
+    <string name="notification_text">Уведомления</string>
+    <string name="banknotes_descript">Banknotes Icon</string>
+    <string name="banknotes_text">Подключить свой автомобиль</string>
+    <string name="help_descript">Help Icon</string>
+    <string name="help_text">Помощь</string>
+    <string name="invite_descript">Invite Icon</string>
+    <string name="invite_text">Пригласи друга</string>
+
+
 
 
 </resources>
