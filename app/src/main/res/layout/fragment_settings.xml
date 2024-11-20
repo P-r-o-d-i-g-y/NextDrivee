@@ -15,7 +15,7 @@
         android:id="@+id/login_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="60dp"
+        android:layout_marginTop="10dp"
         android:gravity="center"
         app:layout_constraintTop_toTopOf="parent"
         android:text="@string/setting_title_text"
@@ -42,11 +42,14 @@
             android:src="@drawable/av" />
 
         <LinearLayout
+            android:id="@+id/user_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_marginStart="30dp"
-            android:layout_marginTop="10dp">
+            android:layout_marginTop="10dp"
+            android:clickable="true"
+            android:focusable="true">
 
             <TextView
                 android:id="@+id/user_name"

@@ -29,8 +29,8 @@ class Settings : AppCompatActivity() {
                     loadFragment(HomeFragment())
                     true
                 }
-                R.id.navigation_profile -> {
-                    loadFragment(ProfileFragment())
+                R.id.navigation_bookmark -> {
+                    loadFragment(BookmarksFragment())
                     true
                 }
                 R.id.navigation_settings -> {
@@ -42,7 +42,7 @@ class Settings : AppCompatActivity() {
         }
 
         // Загружаем начальный фрагмент
-        loadFragment(SettingsFragment())
+        loadFragment(HomeFragment())
     }
 
     // Метод для замены фрагмента
