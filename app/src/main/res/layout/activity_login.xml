@@ -66,7 +66,10 @@
             android:autofillHints="emailAddress"
             android:padding="10dp"
             android:textColorHint="#667085"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"/>
 
         <!-- Пароль -->
         <TextView
@@ -93,7 +96,10 @@
             android:textSize="18sp"
             android:paddingStart="10dp"
             android:paddingEnd="20dp"
-            android:drawablePadding="12dp"/>
+            android:drawablePadding="12dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"/>
 
         <!-- Забыли пароль? -->
         <TextView

@@ -28,6 +28,12 @@ class SignUp2 : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // Извлекаем email и password из Intent
+        val email = intent.getStringExtra("email") ?: ""
+        val password = intent.getStringExtra("password") ?: ""
+
+
         // Инициализация поля для ввода даты
         val birthdayInput = findViewById<EditText>(R.id.birthday_input)
         // Инициализация поля для ввода текста
@@ -62,6 +68,13 @@ class SignUp2 : AppCompatActivity() {
             val lastNameText = lastName.text.toString().trim()
             val middleNameText = middleName.text.toString().trim()
             val birthdayText = birthdayInput.text.toString().trim()
+
+            // Получение выбранного пола
+            val selectedGender = when (genderGroup.checkedRadioButtonId) {
+                R.id.radio_male -> "Male"
+                R.id.radio_female -> "Female"
+                else -> ""
+            }
 
             // Сбрасываем ошибки
             resetError(firstName)
@@ -103,6 +116,14 @@ class SignUp2 : AppCompatActivity() {
             // Если все поля валидны, переход к следующему экрану
             if (isValid) {
                 val intent = Intent(this, SignUp3::class.java)
+                // Добавляем переданные данные
+                intent.putExtra("email", email) // Передаем email
+                intent.putExtra("password", password) // Передаем password
+                intent.putExtra("firstName", firstNameText)
+                intent.putExtra("lastName", lastNameText)
+                intent.putExtra("middleName", middleNameText)
+                intent.putExtra("birthday", birthdayText)
+                intent.putExtra("gender", selectedGender)
                 startActivity(intent)
                 finish()
             } else {

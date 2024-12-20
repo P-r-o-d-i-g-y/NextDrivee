@@ -1,10 +1,17 @@
 package com.test.nextdrive
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.test.nextdrive.model.Car
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -21,6 +28,18 @@ class HomeFragment : Fragment() {
     private var param1: String? = null
     private var param2: String? = null
 
+    private lateinit var searchEditText: EditText
+    private lateinit var carRecyclerView: RecyclerView
+    private lateinit var carAdapter: CarAdapter
+
+    private val carList = listOf(
+        Car("S 500 Sedan", "Mercedes-Benz, 2500₽ в день", R.drawable.iris),
+        Car("E 300 Sedan", "Mercedes-Benz, 2000₽ в день", R.drawable.iris),
+        Car("C 200 Sedan", "Mercedes-Benz, 1500₽ в день", R.drawable.iris),
+        Car("Tesla Model S", "Tesla, 3000₽ в день", R.drawable.iris),
+        Car("BMW X5", "BMW, 2800₽ в день", R.drawable.iris)
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -33,8 +52,35 @@ class HomeFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_home, container, false)
+        val view = inflater.inflate(R.layout.fragment_home, container, false)
+
+        // Инициализация UI-компонентов
+        searchEditText = view.findViewById(R.id.search)
+        carRecyclerView = view.findViewById(R.id.carRecyclerView)
+
+        // Настройка RecyclerView
+        carRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+        carAdapter = CarAdapter(carList) { car ->
+            Toast.makeText(requireContext(), "Вы выбрали: ${car.name}", Toast.LENGTH_SHORT).show()
+        }
+        carRecyclerView.adapter = carAdapter
+
+        // Настройка слушателя изменений текста в поисковой строке
+        searchEditText.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                val query = s.toString().lowercase()
+                filterCars(query)
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
+
+        return view
+    }
+    private fun filterCars(query: String) {
+        val filteredList = carList.filter { it.name.lowercase().contains(query) }
+        carAdapter.updateList(filteredList)
     }
 
     companion object {

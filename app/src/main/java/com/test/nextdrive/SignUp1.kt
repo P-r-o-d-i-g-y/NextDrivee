@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.InputType
+import android.util.Log
 import android.view.MotionEvent
 import android.widget.Button
 import android.widget.CheckBox
@@ -15,17 +16,25 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.view.View
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class SignUp1 : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_sign_up1)
+        // Удаление базы данных
+        //applicationContext.deleteDatabase("data")
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        //бд
+        val database = AppDatabase.getDatabase(applicationContext)
+        val userDao = database.getDao()
 
         val emailInput = findViewById<EditText>(R.id.email_input)
         val passwordInput = findViewById<EditText>(R.id.password_input)
@@ -132,8 +141,34 @@ class SignUp1 : AppCompatActivity() {
 
             // Если все поля валидны, переход к следующему экрану
             if (isValid) {
-                val intent = Intent(this, SignUp2::class.java)
-                startActivity(intent)
+                CoroutineScope(Dispatchers.IO).launch {
+                    try {
+
+
+                        // Проверяем, есть ли пользователь с таким email
+                        Log.d("DatabaseQuery", "Ищем пользователя с email: $email")
+                        val existingUser = userDao.getUserByEmail(email)
+                        if (existingUser != null) {
+                            // Пользователь с таким email уже существует
+                            runOnUiThread {
+                                Toast.makeText(this@SignUp1, "Пользователь с таким email уже зарегистрирован.", Toast.LENGTH_SHORT).show()
+                            }
+                        } else {
+                            // Email уникален, переходим на следующий экран
+                            runOnUiThread {
+                                val intent = Intent(this@SignUp1, SignUp2::class.java)
+                                intent.putExtra("email", email)
+                                intent.putExtra("password", password)
+                                startActivity(intent)
+                            }
+                        }
+                    } catch (e: Exception) {
+                        Log.e("DatabaseError", "Ошибка при доступе к базе данных", e)
+                        runOnUiThread {
+                            Toast.makeText(this@SignUp1, "Ошибка доступа к базе данных.", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
             } else {
                 Toast.makeText(this, "Пожалуйста, заполните все поля корректно.", Toast.LENGTH_SHORT).show()
             }

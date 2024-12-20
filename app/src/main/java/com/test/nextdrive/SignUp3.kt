@@ -34,8 +34,14 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class SignUp3 : AppCompatActivity() {
+    private var avatarImageUri: Uri? = null // переменная изображения
+    private var licensePhotoUri: Uri? = null // переменная для фото водительского удостоверения
+    private var passportPhotoUri: Uri? = null // переменная для фото паспорта
     private var isLicensePhotoUploaded = false
     private var isPassportPhotoUploaded = false
     private lateinit var licenseImageView: ImageView
@@ -62,12 +68,28 @@ class SignUp3 : AppCompatActivity() {
             insets
         }
 
+        // бд
+
+        // Получаем данные из Intent
+        val email = intent.getStringExtra("email") ?: ""
+        val password = intent.getStringExtra("password") ?: ""
+        val firstName = intent.getStringExtra("firstName") ?: ""
+        val lastName = intent.getStringExtra("lastName") ?: ""
+        val middleName = intent.getStringExtra("middleName") ?: ""
+        val birthday = intent.getStringExtra("birthday") ?: ""
+        val gender = intent.getStringExtra("gender") ?: ""
+
+
         // Проверка и запрос разрешения
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
             != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this,
                 arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), 1)
         }
+
+        // Настройка базы данных
+        val database = AppDatabase.getDatabase(applicationContext)
+        val userDao = database.getDao()
 
         // Инициализация полей
         val driverLicenseInput = findViewById<EditText>(R.id.driver_license_number)
@@ -87,6 +109,7 @@ class SignUp3 : AppCompatActivity() {
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val imageUri: Uri? = result.data?.data
+                avatarImageUri = imageUri // Сохраняем URI аватара
                 avatarImageView.setImageURI(imageUri)
                 isAvatarPhotoUploaded = true
             }
@@ -118,6 +141,7 @@ class SignUp3 : AppCompatActivity() {
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val imageUri: Uri? = result.data?.data
+                licensePhotoUri = imageUri // Сохраняем URI водительского удостоверения
                 licenseImageView.setImageURI(imageUri)
                 isLicensePhotoUploaded = true
             }
@@ -128,6 +152,7 @@ class SignUp3 : AppCompatActivity() {
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val imageUri: Uri? = result.data?.data
+                passportPhotoUri = imageUri // Сохраняем URI паспорта
                 passportImageView.setImageURI(imageUri)
                 isPassportPhotoUploaded = true
             }
@@ -186,6 +211,40 @@ class SignUp3 : AppCompatActivity() {
                 startActivity(intent)
             } else {
                 Toast.makeText(this, "Пожалуйста, заполните все поля корректно.", Toast.LENGTH_SHORT).show()
+            }
+
+            if (isValid) {
+                CoroutineScope(Dispatchers.IO).launch {
+                    // Создаем объект User
+                    val user = User(
+                        email = email,
+                        password = password,
+                        firstName = firstName,
+                        lastName = lastName,
+                        middleName = middleName,
+                        birthday = birthday,
+                        gender = gender,
+                        profilePhotoUri  = avatarImageUri?.toString(),
+                        driverLicenseNumber = driverLicense,
+                        licenseIssueDate  = issueDate,
+                        driverLicensePhotoUri = licensePhotoUri.toString(),
+                        passportPhotoUri = passportPhotoUri.toString()
+                    )
+
+                    // Сохраняем в базу данных
+                    userDao.insertUser(user)
+
+                    // Переходим на следующий экран
+                    runOnUiThread {
+                        Toast.makeText(
+                            this@SignUp3,
+                            "Пользователь зарегистрирован!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        val intent = Intent(this@SignUp3, Congratulations::class.java)
+                        startActivity(intent)
+                    }
+                }
             }
         }
     }

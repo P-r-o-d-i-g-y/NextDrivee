@@ -1,5 +1,6 @@
 package com.test.nextdrive
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
@@ -14,6 +15,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class Login : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,10 +86,49 @@ class Login : AppCompatActivity() {
 
             // Если все поля валидны, можно выполнить дальнейшие действия
             if (isValid) {
-                Toast.makeText(this, "Успешный вход", Toast.LENGTH_SHORT).show()
-                // Переход на Settings
-                val intent = Intent(this, Settings::class.java)
-                startActivity(intent)
+                CoroutineScope(Dispatchers.IO).launch {
+                    try {
+                        val database = AppDatabase.getDatabase(applicationContext)
+                        val userDao = database.getDao()
+
+                        // Ищем пользователя по email
+                        val user = userDao.getUserByEmail(email)
+
+                        if (user != null) {
+                            // Пользователь найден, проверяем пароль
+                            if (user.password == password) {
+                                // Сохраняем ID пользователя в SharedPreferences
+                                val sharedPref = getSharedPreferences("NextDrivePrefs", Context.MODE_PRIVATE)
+                                with(sharedPref.edit()) {
+                                    putInt("USER_ID", user.id!!)
+                                    apply()
+                                }
+
+                                // Переход на экран настроек
+                                runOnUiThread {
+                                    Toast.makeText(this@Login, "Успешный вход!", Toast.LENGTH_SHORT).show()
+                                    val intent = Intent(this@Login, Settings::class.java)
+                                    startActivity(intent)
+                                }
+                            } else {
+                                // Пароль неверный
+                                runOnUiThread {
+                                    Toast.makeText(this@Login, "Неверный пароль.", Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        } else {
+                            // Пользователь с таким email не найден
+                            runOnUiThread {
+                                Toast.makeText(this@Login, "Пользователь с таким email не найден.", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        runOnUiThread {
+                            Toast.makeText(this@Login, "Ошибка доступа к базе данных.", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
             } else {
                 Toast.makeText(this, "Заполните корректно все поля", Toast.LENGTH_SHORT).show()
             }

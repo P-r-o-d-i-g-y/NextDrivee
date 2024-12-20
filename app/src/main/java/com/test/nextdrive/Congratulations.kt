@@ -1,6 +1,8 @@
 package com.test.nextdrive
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -15,6 +17,18 @@ class Congratulations : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+
+        // Находим кнопку по ID
+        val nextButton = findViewById<Button>(R.id.login_button)
+
+        // Устанавливаем обработчик нажатия
+        nextButton.setOnClickListener {
+            // Переход на Settings экран
+            val intent = Intent(this, Login::class.java)
+            startActivity(intent)
+            finish() // Закрываем текущую активность, если нужно
         }
     }
 }

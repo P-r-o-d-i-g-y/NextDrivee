@@ -99,6 +99,9 @@
             android:padding="10dp"
             android:textColorHint="#667085"
             android:textSize="18sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"
             />
 
         <!-- Пароль -->
@@ -126,7 +129,10 @@
             android:textSize="18sp"
             android:paddingStart="10dp"
             android:paddingEnd="20dp"
-            android:drawablePadding="12dp"/>
+            android:drawablePadding="12dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"/>
 
         <!-- Пароль повтор -->
         <TextView
@@ -153,7 +159,10 @@
             android:textSize="18sp"
             android:paddingStart="10dp"
             android:paddingEnd="20dp"
-            android:drawablePadding="12dp"/>
+            android:drawablePadding="12dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"/>
 
         <LinearLayout
             android:layout_width="match_parent"

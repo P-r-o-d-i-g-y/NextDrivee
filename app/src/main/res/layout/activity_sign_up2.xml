@@ -93,7 +93,10 @@
             android:autofillHints="emailAddress"
             android:padding="10dp"
             android:textColorHint="#667085"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"/>
 
         <!-- Имя -->
         <TextView
@@ -117,7 +120,10 @@
             android:autofillHints="emailAddress"
             android:padding="10dp"
             android:textColorHint="#667085"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"/>
 
         <!-- Отчество -->
         <TextView
@@ -141,7 +147,11 @@
             android:autofillHints="emailAddress"
             android:padding="10dp"
             android:textColorHint="#667085"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"
+            />
 
         <!-- ДТ Р -->
         <TextView
@@ -180,7 +190,10 @@
             android:layout_marginTop="20dp"
             android:text="@string/gender"
             android:textColor="#404040"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"/>
 
         <!-- RadioGroup для выбора пола -->
         <RadioGroup
