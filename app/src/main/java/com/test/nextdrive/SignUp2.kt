@@ -71,8 +71,8 @@ class SignUp2 : AppCompatActivity() {
 
             // Получение выбранного пола
             val selectedGender = when (genderGroup.checkedRadioButtonId) {
-                R.id.radio_male -> "Male"
-                R.id.radio_female -> "Female"
+                R.id.radio_male -> "Мужской"
+                R.id.radio_female -> "Женский"
                 else -> ""
             }
 

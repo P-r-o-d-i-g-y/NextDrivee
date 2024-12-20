@@ -1,11 +1,20 @@
 package com.test.nextdrive
 
+import android.content.Context
+import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import android.widget.ImageView
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import java.io.File
 
 
 // TODO: Rename parameter arguments, choose names that match
@@ -47,6 +56,55 @@ class SettingsFragment : Fragment() {
 
         // Найдите ваш LinearLayout по ID
         val userLayout = view.findViewById<LinearLayout>(R.id.user_layout)
+        val userNameTextView = view.findViewById<TextView>(R.id.user_name)
+        val userEmailTextView = view.findViewById<TextView>(R.id.user_email)
+
+        // Извлечение USER_ID из SharedPreferences
+        val sharedPref = requireActivity().getSharedPreferences("NextDrivePrefs", Context.MODE_PRIVATE)
+        val userId = sharedPref.getInt("USER_ID", -1)
+
+        if (userId != -1) {
+            // Загрузка данных пользователя из базы данных
+            CoroutineScope(Dispatchers.IO).launch {
+                try {
+                    val database = AppDatabase.getDatabase(requireContext())
+                    val userDao = database.getDao()
+                    val user = userDao.getUserById(userId)
+
+                    if (user != null) {
+                        // Обновляем UI на основном потоке
+                        requireActivity().runOnUiThread {
+
+                            // Устанавливаем имя и фамилию
+                            userNameTextView.text = "${user.firstName} ${user.lastName}"
+
+                            // Устанавливаем email
+                            userEmailTextView.text = user.email
+                        }
+                    } else {
+                        requireActivity().runOnUiThread {
+                            Toast.makeText(requireContext(), "Пользователь не найден", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    requireActivity().runOnUiThread {
+                        Toast.makeText(requireContext(), "Ошибка загрузки данных пользователя", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        } else {
+            Toast.makeText(requireContext(), "Пользователь не авторизован", Toast.LENGTH_SHORT).show()
+        }
+
+
+
+
+
+
+
+
+
 
         // Установите обработчик клика для перехода на другой фрагмент
         userLayout.setOnClickListener {

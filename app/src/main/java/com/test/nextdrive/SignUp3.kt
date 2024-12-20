@@ -37,6 +37,9 @@ import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.io.File
+import java.io.FileOutputStream
+import java.io.InputStream
 
 class SignUp3 : AppCompatActivity() {
     private var avatarImageUri: Uri? = null // переменная изображения
@@ -109,9 +112,11 @@ class SignUp3 : AppCompatActivity() {
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val imageUri: Uri? = result.data?.data
-                avatarImageUri = imageUri // Сохраняем URI аватара
-                avatarImageView.setImageURI(imageUri)
-                isAvatarPhotoUploaded = true
+                if (imageUri != null) {
+                    avatarImageUri = Uri.parse(copyFileToInternalStorage(imageUri, "avatar_photo.jpg"))
+                    avatarImageView.setImageURI(avatarImageUri)
+                    isAvatarPhotoUploaded = true
+                }
             }
         }
 
@@ -135,26 +140,30 @@ class SignUp3 : AppCompatActivity() {
         }
 
 
-        // Настройка launchers для открытия галереи
+        // Настройка launchers для ВУ
         licensePhotoLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val imageUri: Uri? = result.data?.data
-                licensePhotoUri = imageUri // Сохраняем URI водительского удостоверения
-                licenseImageView.setImageURI(imageUri)
-                isLicensePhotoUploaded = true
+                if (imageUri != null) {
+                    licensePhotoUri = Uri.parse(copyFileToInternalStorage(imageUri, "license_photo.jpg"))
+                    licenseImageView.setImageURI(licensePhotoUri)
+                    isLicensePhotoUploaded = true
+                }
             }
         }
-
+        // Настройка launcher для паспорта
         passportPhotoLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val imageUri: Uri? = result.data?.data
-                passportPhotoUri = imageUri // Сохраняем URI паспорта
-                passportImageView.setImageURI(imageUri)
-                isPassportPhotoUploaded = true
+                if (imageUri != null) {
+                    passportPhotoUri = Uri.parse(copyFileToInternalStorage(imageUri, "passport_photo.jpg"))
+                    passportImageView.setImageURI(passportPhotoUri)
+                    isPassportPhotoUploaded = true
+                }
             }
         }
 
@@ -248,6 +257,28 @@ class SignUp3 : AppCompatActivity() {
             }
         }
     }
+
+    // Копирование файла в локальное хранилище
+    private fun copyFileToInternalStorage(uri: Uri, fileName: String): String? {
+        return try {
+            val inputStream: InputStream = contentResolver.openInputStream(uri) ?: return null
+            val file = File(filesDir, fileName)
+            val outputStream = FileOutputStream(file)
+            val buffer = ByteArray(1024)
+            var length: Int
+            while (inputStream.read(buffer).also { length = it } > 0) {
+                outputStream.write(buffer, 0, length)
+            }
+            inputStream.close()
+            outputStream.close()
+            file.absolutePath
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
+    }
+
+
 
     private fun openGallery(launcher: ActivityResultLauncher<Intent>) {
         val intent = Intent().apply {
