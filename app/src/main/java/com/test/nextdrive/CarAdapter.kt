@@ -1,5 +1,6 @@
 package com.test.nextdrive
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,7 +11,7 @@ import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.test.nextdrive.model.Car
 
-class CarAdapter(private var carList: List<Car>, private val onBookClick: (Car) -> Unit) :
+class CarAdapter(private var carList: List<Car>, private val onBookClick: (Car) -> Unit, private val onDetailsClick: (Car) -> Unit) :
     RecyclerView.Adapter<CarAdapter.CarViewHolder>() {
 
     inner class CarViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -36,9 +37,7 @@ class CarAdapter(private var carList: List<Car>, private val onBookClick: (Car) 
 
         holder.bookButton.setOnClickListener { onBookClick(car) }
 
-        holder.detailsButton.setOnClickListener {
-            Toast.makeText(holder.itemView.context, "Детали: ${car.name}", Toast.LENGTH_SHORT).show()
-        }
+        holder.detailsButton.setOnClickListener { onDetailsClick(car) }
     }
 
     override fun getItemCount() = carList.size

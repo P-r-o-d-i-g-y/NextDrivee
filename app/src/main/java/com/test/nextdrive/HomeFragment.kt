@@ -1,5 +1,6 @@
 package com.test.nextdrive
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -60,9 +61,29 @@ class HomeFragment : Fragment() {
 
         // Настройка RecyclerView
         carRecyclerView.layoutManager = LinearLayoutManager(requireContext())
-        carAdapter = CarAdapter(carList) { car ->
-            Toast.makeText(requireContext(), "Вы выбрали: ${car.name}", Toast.LENGTH_SHORT).show()
-        }
+        carAdapter = CarAdapter(
+            carList,
+            onBookClick = { car ->
+                val intent = Intent(requireContext(), Checkout::class.java)
+                intent.putExtra("car_name", car.name)
+                intent.putExtra("car_details", car.details)
+                intent.putExtra("car_image", car.imageResId)
+                startActivity(intent)
+            },
+            onDetailsClick = { car ->
+                val fragment = DetailsFragment().apply {
+                    arguments = Bundle().apply {
+                        putString("car_name", car.name)
+                        putString("car_details", car.details)
+                        putInt("car_image", car.imageResId)
+                    }
+                }
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, fragment)
+                    .addToBackStack(null)
+                    .commit()
+            }
+        )
         carRecyclerView.adapter = carAdapter
 
         // Настройка слушателя изменений текста в поисковой строке
