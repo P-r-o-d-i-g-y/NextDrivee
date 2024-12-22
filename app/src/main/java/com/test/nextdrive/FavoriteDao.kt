@@ -18,4 +18,7 @@ interface FavoriteDao {
 
     @Query("SELECT * FROM favorites WHERE userId = :userId AND carId = :carId LIMIT 1")
      fun isFavorite(userId: Int, carId: Int): FavoriteEntity?
+
+    @Query("SELECT * FROM favorites WHERE userId = :userId")
+    fun getFavoritesByUserId(userId: Int): List<FavoriteEntity>
 }

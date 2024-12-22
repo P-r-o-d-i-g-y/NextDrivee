@@ -1,5 +1,6 @@
 package com.test.nextdrive
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -10,18 +11,21 @@ import androidx.recyclerview.widget.RecyclerView
 import com.test.nextdrive.model.Car
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
-
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 
 class BookmarksFragment : Fragment() {
     private lateinit var favouritesRecyclerView: RecyclerView
     private lateinit var carAdapter: CarAdapter
+    private var favouritesList: List<Car> = listOf()
 
     // Список избранных автомобилей
-    private val favouritesList = listOf(
-        Car(1,"S 500 Sedan", "Mercedes-Benz", 2500, R.drawable.iris,"A/T", "Электричество"),
-        Car(2,"Tesla Model S", "Tesla", 3000, R.drawable.iris, "A/T","Бензин")
-    )
+//    private val favouritesList = listOf(
+//        Car(1,"S 500 Sedan", "Mercedes-Benz", 2500, R.drawable.iris,"A/T", "Электричество"),
+//        Car(2,"Tesla Model S", "Tesla", 3000, R.drawable.iris, "A/T","Бензин")
+//    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -34,6 +38,8 @@ class BookmarksFragment : Fragment() {
         favouritesRecyclerView = view.findViewById(R.id.carRecyclerView)
         favouritesRecyclerView.layoutManager = LinearLayoutManager(requireContext())
 
+        // Загружаем избранные машины из базы данных
+        loadFavouriteCars()
 
         // Устанавливаем адаптер с двумя обработчиками
         carAdapter = CarAdapter(
@@ -66,7 +72,69 @@ class BookmarksFragment : Fragment() {
         favouritesRecyclerView.adapter = carAdapter
 
         return view
+    }
+    private fun loadFavouriteCars() {
+        CoroutineScope(Dispatchers.IO).launch {
+            val db = AppDatabase.getDatabase(requireContext())
+            val favoriteDao = db.getFavoriteDao()
+            val carDao = db.getCarDao()
 
+            // Получаем все избранные машины пользователя
+            val favoriteEntities = favoriteDao.getFavoritesByUserId(getCurrentUserId())
 
+            // Достаем список ID машин
+            val carIds = favoriteEntities.map { it.carId }
+
+            if (carIds.isNotEmpty()) {
+                // Запрашиваем машины по списку ID
+                val carEntities = carDao.getCarsByIds(carIds)
+
+                // Преобразуем CarEntity в Car
+                val favouriteCars = carEntities.map { carEntity ->
+                    val carImages = mutableListOf<Int>()
+                    carEntity.photo1?.let { carImages.add(getImageResId(it)) }
+                    carEntity.photo2?.let { carImages.add(getImageResId(it)) }
+                    carEntity.photo3?.let { carImages.add(getImageResId(it)) }
+                    carEntity.photo4?.let { carImages.add(getImageResId(it)) }
+                    carEntity.photo5?.let { carImages.add(getImageResId(it)) }
+                    Car(
+                        id = carEntity.id,
+                        name = carEntity.name,
+                        details = carEntity.brand,
+                        price = carEntity.price,
+                        imageResId = getImageResId(carEntity.photo1),
+                        transmission = carEntity.transmission,
+                        fuel = carEntity.fuel,
+                        images = carImages
+                    )
+                }
+
+                // Обновляем адаптер в главном потоке
+                CoroutineScope(Dispatchers.Main).launch {
+                    favouritesList = favouriteCars
+                    carAdapter.updateList(favouritesList)
+                }
+            } else {
+                // Обновляем адаптер пустым списком
+                CoroutineScope(Dispatchers.Main).launch {
+                    favouritesList = emptyList()
+                    carAdapter.updateList(favouritesList)
+                    Toast.makeText(requireContext(), "Избранных автомобилей нет", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    // Получение ID текущего пользователя
+    private fun getCurrentUserId(): Int {
+        val sharedPref = requireContext().getSharedPreferences("NextDrivePrefs", Context.MODE_PRIVATE)
+        return sharedPref.getInt("USER_ID", -1)  // -1 если ID не найден
+    }
+    private fun getImageResId(photoName: String?): Int {
+        return if (photoName != null) {
+            requireContext().resources.getIdentifier(photoName, "drawable", requireContext().packageName)
+        } else {
+            R.drawable.iris
+        }
     }
 }

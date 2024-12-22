@@ -23,4 +23,7 @@ interface CarDao {
     @Query("DELETE FROM cars WHERE id = :carId")
     fun deleteCarById(carId: Int)
 
+    @Query("SELECT * FROM cars WHERE id IN (:carIds)")
+    fun getCarsByIds(carIds: List<Int>): List<CarEntity>
+
 }
