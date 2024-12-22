@@ -2,6 +2,7 @@ package com.test.nextdrive
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.viewpager2.widget.ViewPager2
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -27,7 +29,7 @@ class DetailsFragment : Fragment() {
 
     private var carName: String? = null
     private var carDetails: String? = null
-    private var carImageResId: Int = 0
+    private var carImages: List<Int> = listOf()
     private var carPrice: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,8 +40,22 @@ class DetailsFragment : Fragment() {
 
             carName = it.getString("car_name")
             carDetails = it.getString("car_details")
-            carImageResId = it.getInt("car_image", 0)
             carPrice = it.getInt("car_price", 0)
+
+            // Извлекаем массив изображений
+            carImages = listOf(
+                it.getInt("car_image", 0),
+                it.getInt("car_image2", 0),
+                it.getInt("car_image3", 0),
+                it.getInt("car_image4", 0),
+                it.getInt("car_image5", 0)
+            ).filter { resId -> resId != 0 } // Убираем пустые
+
+
+            // Логируем загруженные изображения
+            carImages.forEach { resId ->
+                Log.d("DetailsFragment", "Loaded image: $resId")
+            }
         }
     }
 
@@ -52,16 +68,18 @@ class DetailsFragment : Fragment() {
 
         // Устанавливаем данные автомобиля
         val carTitleTextView: TextView = view.findViewById(R.id.car_title)
-        val carImageView: ImageView = view.findViewById(R.id.car_image)
+        val carImagePager: ViewPager2 = view.findViewById(R.id.car_image_pager)
         val carDescriptionTextView: TextView = view.findViewById(R.id.car_description)
         val carPriceTextView: TextView = view.findViewById(R.id.car_price)
 
         carTitleTextView.text = carName
         carDescriptionTextView.text = carDetails
-        carImageView.setImageResource(carImageResId)
 
         // Устанавливаем текст с ценой и "/день"
         carPriceTextView.text = "$carPrice₽/день"
+
+        // Устанавливаем адаптер для ViewPager2
+        carImagePager.adapter = CarImageAdapter(carImages)
 
         // Обработчик нажатия на кнопку "Назад" КРУТАЯ ШТУКА
         val backButton: View = view.findViewById(R.id.back)
@@ -75,7 +93,7 @@ class DetailsFragment : Fragment() {
             val intent = Intent(requireContext(), Checkout::class.java).apply {
                 putExtra("car_name", carName)
                 putExtra("car_details", carDetails)
-                putExtra("car_image", carImageResId)
+                putExtra("car_image", carImages[0])
                 putExtra("car_price", carPrice)
             }
             startActivity(intent)
@@ -84,6 +102,13 @@ class DetailsFragment : Fragment() {
         return view
 
 
+    }
+    private fun getImageResId(photoName: String?): Int {
+        return if (photoName != null) {
+            requireContext().resources.getIdentifier(photoName, "drawable", requireContext().packageName)
+        } else {
+            R.drawable.iris  // Заглушка для авто без фото
+        }
     }
 
     companion object {
@@ -97,16 +122,27 @@ class DetailsFragment : Fragment() {
          */
         // TODO: Rename and change types and number of parameters
         @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            DetailsFragment().apply {
+        fun newInstance(param1: String,
+                        param2: String,
+                        carName: String,
+                        carDetails: String,
+                        carPrice: Int,
+                        carImages: List<Int>
+        ) = DetailsFragment().apply {
                 arguments = Bundle().apply {
                     putString(ARG_PARAM1, param1)
                     putString(ARG_PARAM2, param2)
                     putString("car_name", carName)
                     putString("car_details", carDetails)
-                    putInt("car_image", carImageResId)
                     putInt("car_price", carPrice)
+
+                    carImages.forEachIndexed { index, resId ->
+                        putInt("car_image${if (index == 0) "" else index + 1}", resId)
+                        Log.d("DetailsFragment", "Added image: car_image${if (index == 0) "" else index + 1} = $resId")
+
+                    }
                 }
             }
+
     }
 }

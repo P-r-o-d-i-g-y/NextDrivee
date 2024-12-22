@@ -1,6 +1,9 @@
 package com.test.nextdrive
 
+import android.os.Handler
+import android.content.Intent
 import android.os.Bundle
+import android.os.Looper
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -21,5 +24,14 @@ class LoadingActivity : AppCompatActivity() {
             .asGif()
             .load(R.drawable.car) // Замените "your_loading_gif" на имя вашего GIF файла
             .into(findViewById(R.id.loading_gif)) // Укажите ID вашего ImageView
+        // Задержка на 3 секунды перед переходом
+        Handler(Looper.getMainLooper()).postDelayed({
+            val nextScreenIntent = intent.getParcelableExtra<Intent>("nextScreenIntent")
+            if (nextScreenIntent != null) {
+                startActivity(nextScreenIntent)
+                finish()  // Завершаем LoadingActivity
+            }
+        }, 3000) // 3 секунд
+
     }
 }

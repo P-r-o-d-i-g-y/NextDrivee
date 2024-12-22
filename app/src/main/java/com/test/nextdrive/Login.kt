@@ -107,8 +107,13 @@ class Login : AppCompatActivity() {
                                 // Переход на экран настроек
                                 runOnUiThread {
                                     Toast.makeText(this@Login, "Успешный вход!", Toast.LENGTH_SHORT).show()
-                                    val intent = Intent(this@Login, Settings::class.java)
-                                    startActivity(intent)
+                                    val settingsIntent  = Intent(this@Login, Settings::class.java)
+                                    // Переход сначала на LoadingActivity с передачей следующего экрана
+                                    val loadingIntent = Intent(this@Login, LoadingActivity::class.java).apply {
+                                        putExtra("nextScreenIntent", settingsIntent)
+                                    }
+                                    startActivity(loadingIntent)
+                                    finish() // Завершаем Login Activity, чтобы не возвращаться назад
                                 }
                             } else {
                                 // Пароль неверный

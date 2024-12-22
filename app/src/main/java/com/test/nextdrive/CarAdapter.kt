@@ -19,6 +19,8 @@ class CarAdapter(private var carList: List<Car>, private val onBookClick: (Car) 
         val carName: TextView = itemView.findViewById(R.id.carName)
         val carBrand: TextView = itemView.findViewById(R.id.carBrand) // Для бренда
         val carPrice: TextView = itemView.findViewById(R.id.carPrice) // Для цены
+        val tvGearbox: TextView = itemView.findViewById(R.id.tv_gearbox)  // для трансмиссии
+        val tvFuel: TextView = itemView.findViewById(R.id.tv_fuel)
         val bookButton: Button = itemView.findViewById(R.id.bookButton)
         val detailsButton: Button = itemView.findViewById(R.id.detailsButton)
     }
@@ -35,8 +37,12 @@ class CarAdapter(private var carList: List<Car>, private val onBookClick: (Car) 
         holder.carBrand.text = car.details // Устанавливаем бренд автомобиля
         holder.carPrice.text = "${car.price}₽/день" // Устанавливаем цену автомобиля
 
-        holder.bookButton.setOnClickListener { onBookClick(car) }
+        // Устанавливаем значения для трансмиссии и топлива
+        holder.tvGearbox.text = car.transmission
+        holder.tvFuel.text = car.fuel
 
+
+        holder.bookButton.setOnClickListener { onBookClick(car) }
         holder.detailsButton.setOnClickListener { onDetailsClick(car) }
     }
 

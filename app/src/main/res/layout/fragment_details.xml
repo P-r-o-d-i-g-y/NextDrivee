@@ -97,12 +97,13 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <!-- Картинка автомобиля -->
-        <ImageView
-            android:id="@+id/car_image"
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/car_image_pager"
             android:layout_width="match_parent"
             android:layout_height="250dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/tesla" />
+            app:layout_constraintTop_toBottomOf="@id/header_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
         <!-- Название автомобиля -->
         <TextView

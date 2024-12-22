@@ -30,7 +30,7 @@
         app:layout_constraintTop_toBottomOf="@id/loading_gif"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:text="Ищем подходящие автомобили"
+        android:text="Загружаемся"
         android:textSize="20sp"
         android:textColor="@color/white" />
 

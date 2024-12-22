@@ -13,6 +13,9 @@ import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.test.nextdrive.model.Car
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -32,14 +35,15 @@ class HomeFragment : Fragment() {
     private lateinit var searchEditText: EditText
     private lateinit var carRecyclerView: RecyclerView
     private lateinit var carAdapter: CarAdapter
+    private var allCars: List<Car> = listOf()
 
-    private val carList = listOf(
-        Car("S 500 Sedan", "Mercedes-Benz", 2500, R.drawable.iris),
-        Car("E 300 Sedan", "Mercedes-Benz", 2000, R.drawable.iris),
-        Car("C 200 Sedan", "Mercedes-Benz", 1500, R.drawable.iris),
-        Car("Tesla Model S", "Tesla", 3000, R.drawable.iris),
-        Car("BMW X5", "BMW", 2800, R.drawable.iris)
-    )
+//    private val carList = listOf(
+//        Car("S 500 Sedan", "Mercedes-Benz", 2500, R.drawable.iris, "A/T", "Бензин"),
+//        Car("E 300 Sedan", "Mercedes-Benz", 2000, R.drawable.iris, "M/T", "Дизель"),
+//        Car("C 200 Sedan", "Mercedes-Benz", 1500, R.drawable.iris, "A/T", "Бензин"),
+//        Car("Tesla Model S", "Tesla", 3000, R.drawable.iris, "A/T", "Электричество"),
+//        Car("BMW X5", "BMW", 2800, R.drawable.iris, "A/T", "Бензин")
+//    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,14 +59,19 @@ class HomeFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_home, container, false)
 
+        carRecyclerView = view.findViewById(R.id.carRecyclerView)
+        carRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+
+
+
         // Инициализация UI-компонентов
         searchEditText = view.findViewById(R.id.search)
         carRecyclerView = view.findViewById(R.id.carRecyclerView)
-
-        // Настройка RecyclerView
         carRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+
+        // Инициализация адаптера
         carAdapter = CarAdapter(
-            carList,
+            allCars,
             onBookClick = { car ->
                 val intent = Intent(requireContext(), Checkout::class.java)
                 intent.putExtra("car_name", car.name)
@@ -88,6 +97,9 @@ class HomeFragment : Fragment() {
         )
         carRecyclerView.adapter = carAdapter
 
+        // Загружаем автомобили из базы данных
+        loadCarsFromDb()
+
         // Настройка слушателя изменений текста в поисковой строке
         searchEditText.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
@@ -102,8 +114,75 @@ class HomeFragment : Fragment() {
         return view
     }
     private fun filterCars(query: String) {
-        val filteredList = carList.filter { it.name.lowercase().contains(query) }
+        val filteredList = allCars.filter { it.name.lowercase().contains(query) }
         carAdapter.updateList(filteredList)
+    }
+    private fun loadCarsFromDb() {
+        val database = AppDatabase.getDatabase(requireContext())
+        val carDao = database.getCarDao()
+
+        CoroutineScope(Dispatchers.IO).launch {
+            val carsFromDb = carDao.getAllCars()
+            val carList = carsFromDb.map { carEntity ->
+                val carImages = mutableListOf<Int>()
+                carEntity.photo1?.let { carImages.add(getImageResId(it)) }
+                carEntity.photo2?.let { carImages.add(getImageResId(it)) }
+                carEntity.photo3?.let { carImages.add(getImageResId(it)) }
+                carEntity.photo4?.let { carImages.add(getImageResId(it)) }
+                carEntity.photo5?.let { carImages.add(getImageResId(it)) }
+                Car(
+                    name = carEntity.name,
+                    details = carEntity.brand,
+                    price = carEntity.price,
+                    imageResId = getImageResId(carEntity.photo1),  // Функция для загрузки изображения
+                    transmission = carEntity.transmission,
+                    fuel = carEntity.fuel,
+                    images = carImages
+                )
+            }
+
+            // Сохраняем полный список автомобилей
+            allCars = carList
+
+            // Обновляем адаптер в главном потоке
+            CoroutineScope(Dispatchers.Main).launch {
+                carAdapter = CarAdapter(
+                    carList,
+                    onBookClick = { car ->
+                        val intent = Intent(requireContext(), Checkout::class.java)
+                        intent.putExtra("car_name", car.name)
+                        intent.putExtra("car_details", car.details)
+                        intent.putExtra("car_image", car.imageResId)
+                        intent.putExtra("car_price", car.price)
+                        startActivity(intent)
+                    },
+                    onDetailsClick = { car ->
+                        val fragment = DetailsFragment.newInstance(
+                            param1 = "param1",
+                            param2 = "param2",
+                            carName = car.name,
+                            carDetails = car.details,
+                            carPrice = car.price,
+                            carImages = car.images  // Передаем все фото
+                        )
+                        parentFragmentManager.beginTransaction()
+                            .replace(R.id.fragment_container, fragment)
+                            .addToBackStack(null)
+                            .commit()
+                    }
+                )
+                carRecyclerView.adapter = carAdapter
+            }
+        }
+    }
+
+    // Функция для получения ID изображения из drawable
+    private fun getImageResId(photoName: String?): Int {
+        return if (photoName != null) {
+            requireContext().resources.getIdentifier(photoName, "drawable", requireContext().packageName)
+        } else {
+            R.drawable.tesla5  // Заглушка для автомобилей без фото
+        }
     }
 
     companion object {
