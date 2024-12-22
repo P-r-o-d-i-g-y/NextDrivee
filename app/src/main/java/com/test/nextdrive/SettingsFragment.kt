@@ -1,6 +1,7 @@
 package com.test.nextdrive
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -45,8 +46,6 @@ class SettingsFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        //return inflater.inflate(R.layout.fragment_settings, container, false)
         val view = inflater.inflate(R.layout.fragment_settings, container, false)
         return view
     }
@@ -54,7 +53,17 @@ class SettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Найдите ваш LinearLayout по ID
+        // Найти LinearLayout для "Мои бронирования" -------------СЮДА РЕАЛИЗОВАТЬ АЙДИ ПЕРЕДАЧУ
+        val reservationLayout = view.findViewById<LinearLayout>(R.id.reservation)
+
+        reservationLayout.setOnClickListener {
+            val intent = Intent(requireContext(), Bookings::class.java)
+            startActivity(intent)
+        }
+
+
+
+        // Найти LinearLayout по ID
         val userLayout = view.findViewById<LinearLayout>(R.id.user_layout)
         val userNameTextView = view.findViewById<TextView>(R.id.user_name)
         val userEmailTextView = view.findViewById<TextView>(R.id.user_email)

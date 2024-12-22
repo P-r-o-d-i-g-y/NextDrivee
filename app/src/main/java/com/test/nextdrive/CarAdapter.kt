@@ -32,8 +32,8 @@ class CarAdapter(private var carList: List<Car>, private val onBookClick: (Car) 
         val car = carList[position]
         holder.carImage.setImageResource(car.imageResId)
         holder.carName.text = car.name
-        holder.carBrand.text = car.name // Устанавливаем бренд автомобиля
-        holder.carPrice.text = car.details // Устанавливаем цену автомобиля
+        holder.carBrand.text = car.details // Устанавливаем бренд автомобиля
+        holder.carPrice.text = "${car.price}₽/день" // Устанавливаем цену автомобиля
 
         holder.bookButton.setOnClickListener { onBookClick(car) }
 

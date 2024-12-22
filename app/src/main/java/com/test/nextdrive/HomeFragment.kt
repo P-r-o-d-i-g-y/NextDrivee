@@ -34,11 +34,11 @@ class HomeFragment : Fragment() {
     private lateinit var carAdapter: CarAdapter
 
     private val carList = listOf(
-        Car("S 500 Sedan", "Mercedes-Benz, 2500₽ в день", R.drawable.iris),
-        Car("E 300 Sedan", "Mercedes-Benz, 2000₽ в день", R.drawable.iris),
-        Car("C 200 Sedan", "Mercedes-Benz, 1500₽ в день", R.drawable.iris),
-        Car("Tesla Model S", "Tesla, 3000₽ в день", R.drawable.iris),
-        Car("BMW X5", "BMW, 2800₽ в день", R.drawable.iris)
+        Car("S 500 Sedan", "Mercedes-Benz", 2500, R.drawable.iris),
+        Car("E 300 Sedan", "Mercedes-Benz", 2000, R.drawable.iris),
+        Car("C 200 Sedan", "Mercedes-Benz", 1500, R.drawable.iris),
+        Car("Tesla Model S", "Tesla", 3000, R.drawable.iris),
+        Car("BMW X5", "BMW", 2800, R.drawable.iris)
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,6 +68,7 @@ class HomeFragment : Fragment() {
                 intent.putExtra("car_name", car.name)
                 intent.putExtra("car_details", car.details)
                 intent.putExtra("car_image", car.imageResId)
+                intent.putExtra("car_price", car.price)
                 startActivity(intent)
             },
             onDetailsClick = { car ->
@@ -76,6 +77,7 @@ class HomeFragment : Fragment() {
                         putString("car_name", car.name)
                         putString("car_details", car.details)
                         putInt("car_image", car.imageResId)
+                        putInt("car_price", car.price)
                     }
                 }
                 parentFragmentManager.beginTransaction()
