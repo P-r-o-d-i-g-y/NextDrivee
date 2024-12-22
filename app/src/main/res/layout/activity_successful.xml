@@ -76,7 +76,7 @@
         app:layout_constraintTop_toBottomOf="@id/container" />
 
     <android.widget.Button
-        android:id="@+id/login_button"
+        android:id="@+id/home_button"
         android:layout_width="350dp"
         android:layout_height="55dp"
         android:layout_marginTop="40dp"

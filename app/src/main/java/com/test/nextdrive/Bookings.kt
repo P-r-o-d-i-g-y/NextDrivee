@@ -1,5 +1,6 @@
 package com.test.nextdrive
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -27,12 +28,24 @@ class Bookings : AppCompatActivity() {
         bookingsRecyclerView.layoutManager = LinearLayoutManager(this)
 
         val bookingList = listOf(
-            Booking("Mercedes-Benz S 500 Sedan", "Начало аренды: 08:00, 27 сентября 2024"),
-            Booking("BMW 3 Series", "Аренда завершена, 22 сентября 2024"),
-            Booking("Audi A4", "Аренда отменена, 17 сентября 2024")
+            Booking("S 500 Sedan","Mercedes-Benz", "08:00, 27 сентября 2024", "Начало аренды"),
+            Booking("3 Series","BMW", "22 сентября 2024", "Аренда завершена"),
+            Booking("A4", "Audi", "17 сентября 2024", "Аренда отменена")
         )
 
-        bookingAdapter = BookingAdapter(bookingList)
+
+        // Инициализация адаптера с обработкой кликов
+        bookingAdapter = BookingAdapter(bookingList) { booking ->
+            val intent = Intent(this, BookingCar::class.java).apply {
+                putExtra("car_name", booking.carName)
+                putExtra("car_brand", booking.carBrand)
+                putExtra("booking_details", booking.bookingDetails)
+                putExtra("booking_status", booking.bookingStatus)
+            }
+            startActivity(intent)
+        }
+
+
         bookingsRecyclerView.adapter = bookingAdapter
     }
 }

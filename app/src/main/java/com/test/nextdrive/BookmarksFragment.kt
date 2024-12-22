@@ -39,7 +39,14 @@ class BookmarksFragment : Fragment() {
         carAdapter = CarAdapter(
             favouritesList,
             onBookClick = { car ->
-                Toast.makeText(requireContext(), "Вы выбрали: ${car.name}", Toast.LENGTH_SHORT).show()
+                // Переход на Checkout активити
+                val intent = Intent(requireContext(), Checkout::class.java).apply {
+                    putExtra("car_name", car.name)
+                    putExtra("car_details", car.details)
+                    putExtra("car_image", car.imageResId)
+                    putExtra("car_price", car.price)
+                }
+                startActivity(intent)
             },
             onDetailsClick = { car ->
                 val fragment = DetailsFragment().apply {
@@ -47,6 +54,7 @@ class BookmarksFragment : Fragment() {
                         putString("car_name", car.name)
                         putString("car_details", car.details)
                         putInt("car_image", car.imageResId)
+                        putInt("car_price", car.price)
                     }
                 }
                 parentFragmentManager.beginTransaction()

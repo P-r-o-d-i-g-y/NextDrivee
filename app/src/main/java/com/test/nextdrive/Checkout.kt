@@ -25,16 +25,22 @@ class Checkout : AppCompatActivity() {
         val carName = intent.getStringExtra("car_name")
         val carDetails = intent.getStringExtra("car_details")
         val carImageResId = intent.getIntExtra("car_image", 0)
+        val carPrice = intent.getIntExtra("car_price", 0)
 
         // Установка данных в элементы интерфейса
         val carTitleTextView: TextView = findViewById(R.id.carName)
         val carBrandTextView: TextView = findViewById(R.id.carBrand)
         val carPriceTextView: TextView = findViewById(R.id.carPrice)
+        val carPriceTextView2: TextView = findViewById(R.id.carPrice_2)
         val carImageView: ImageView = findViewById(R.id.carImage)
 
         carTitleTextView.text = carName
         carBrandTextView.text = carDetails
         carImageView.setImageResource(carImageResId)
+
+        // Устанавливаем цену в оба TextView
+        carPriceTextView.text = "$carPrice₽/день"
+        carPriceTextView2.text = "$carPrice₽/день"
 
         // Обработчик нажатия на кнопку "Назад"
         val backButton: View = findViewById(R.id.back)

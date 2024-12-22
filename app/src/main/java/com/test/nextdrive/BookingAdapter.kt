@@ -7,11 +7,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.test.nextdrive.model.Booking
 
-class BookingAdapter(private var bookingList: List<Booking>) :
+class BookingAdapter(private var bookingList: List<Booking>,private val onItemClick: (Booking) -> Unit ) :
     RecyclerView.Adapter<BookingAdapter.BookingViewHolder>() {
 
     inner class BookingViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val carName: TextView = itemView.findViewById(R.id.tv_car_name)
+        val carBrand: TextView = itemView.findViewById(R.id.tv_car_brand)
         val bookingStatus: TextView = itemView.findViewById(R.id.tv_booking_status)
     }
 
@@ -24,7 +25,13 @@ class BookingAdapter(private var bookingList: List<Booking>) :
     override fun onBindViewHolder(holder: BookingViewHolder, position: Int) {
         val booking = bookingList[position]
         holder.carName.text = booking.carName
-        holder.bookingStatus.text = booking.bookingStatus
+        holder.carBrand.text = booking.carBrand  // Добавляем бренд
+        holder.bookingStatus.text = "${booking.bookingStatus}: ${booking.bookingDetails}"
+
+        // Обработчик нажатия на item
+        holder.itemView.setOnClickListener {
+            onItemClick(booking)
+        }
     }
 
     override fun getItemCount() = bookingList.size
@@ -33,4 +40,5 @@ class BookingAdapter(private var bookingList: List<Booking>) :
         bookingList = newList
         notifyDataSetChanged()
     }
+
 }
