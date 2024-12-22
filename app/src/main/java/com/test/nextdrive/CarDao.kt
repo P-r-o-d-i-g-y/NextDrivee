@@ -17,6 +17,10 @@ interface CarDao {
     @Query("SELECT * FROM cars WHERE id = :carId")
     fun getCarById(carId: Int): CarEntity?
 
+    @Query("SELECT * FROM cars WHERE name = :name LIMIT 1")
+    fun getCarByName(name: String): CarEntity?
+
     @Query("DELETE FROM cars WHERE id = :carId")
     fun deleteCarById(carId: Int)
+
 }

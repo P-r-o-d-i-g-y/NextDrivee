@@ -1,5 +1,6 @@
 package com.test.nextdrive
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -10,7 +11,11 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.viewpager2.widget.ViewPager2
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -26,7 +31,7 @@ class DetailsFragment : Fragment() {
     // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var param2: String? = null
-
+    private var carId: Int = -1
     private var carName: String? = null
     private var carDetails: String? = null
     private var carImages: List<Int> = listOf()
@@ -37,7 +42,7 @@ class DetailsFragment : Fragment() {
         arguments?.let {
             param1 = it.getString(ARG_PARAM1)
             param2 = it.getString(ARG_PARAM2)
-
+            carId = it.getInt("car_id", -1)  // Получаем carId из аргументов
             carName = it.getString("car_name")
             carDetails = it.getString("car_details")
             carPrice = it.getInt("car_price", 0)
@@ -66,7 +71,10 @@ class DetailsFragment : Fragment() {
         // Inflate the layout for this fragment
         val view =  inflater.inflate(R.layout.fragment_details, container, false)
 
-        // Устанавливаем данные автомобиля
+        val heartButton: ImageView = view.findViewById(R.id.mark_button)
+        val currentCarId = carId  // Получаем ID машины
+
+        // Устанавливаем данные автомобил
         val carTitleTextView: TextView = view.findViewById(R.id.car_title)
         val carImagePager: ViewPager2 = view.findViewById(R.id.car_image_pager)
         val carDescriptionTextView: TextView = view.findViewById(R.id.car_description)
@@ -87,6 +95,48 @@ class DetailsFragment : Fragment() {
             parentFragmentManager.popBackStack()  // Вернуться на предыдущий фрагмент
         }
 
+        // Проверяем, является ли автомобиль избранным
+        CoroutineScope(Dispatchers.IO).launch {
+            val db = AppDatabase.getDatabase(requireContext())
+            val favoriteDao = db.getFavoriteDao()
+            val userId = getCurrentUserId()  // Функция для получения текущего пользователя
+            val isFavorite = favoriteDao.isFavorite(userId, carId) != null
+
+            CoroutineScope(Dispatchers.Main).launch {
+                if (isFavorite) {
+                    heartButton.setImageResource(R.drawable.heart_mark_fill)  // Заполненное сердце
+                } else {
+                    heartButton.setImageResource(R.drawable.heart_mark)  // Пустое сердце
+                }
+            }
+        }
+
+
+        // Обработка нажатия на сердечко
+        heartButton.setOnClickListener {
+            CoroutineScope(Dispatchers.IO).launch {
+                val db = AppDatabase.getDatabase(requireContext())
+                val favoriteDao = db.getFavoriteDao()
+                val userId = getCurrentUserId()
+
+                val favorite = favoriteDao.isFavorite(userId, carId)
+
+                if (favorite == null) {
+                    favoriteDao.addToFavorites(FavoriteEntity(userId = userId, carId = carId))
+                    CoroutineScope(Dispatchers.Main).launch {
+                        heartButton.setImageResource(R.drawable.heart_mark_fill)
+                        Toast.makeText(requireContext(), "Добавлено в избранное", Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    favoriteDao.removeFromFavorites(userId, carId)
+                    CoroutineScope(Dispatchers.Main).launch {
+                        heartButton.setImageResource(R.drawable.heart_mark)
+                        Toast.makeText(requireContext(), "Удалено из избранного", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+
         // Обработчик нажатия на кнопку "Забронировать"
         val bookButton: Button = view.findViewById(R.id.book_button)
         bookButton.setOnClickListener {
@@ -99,16 +149,21 @@ class DetailsFragment : Fragment() {
             startActivity(intent)
         }
 
+
         return view
-
-
     }
+
     private fun getImageResId(photoName: String?): Int {
         return if (photoName != null) {
             requireContext().resources.getIdentifier(photoName, "drawable", requireContext().packageName)
         } else {
             R.drawable.iris  // Заглушка для авто без фото
         }
+    }
+    // Пример получения текущего пользователя (можно заменить на свой метод)
+    private fun getCurrentUserId(): Int {
+        val sharedPref = requireContext().getSharedPreferences("NextDrivePrefs", Context.MODE_PRIVATE)
+        return sharedPref.getInt("USER_ID", -1)  // Если ID нет, вернется -1
     }
 
     companion object {
@@ -124,6 +179,7 @@ class DetailsFragment : Fragment() {
         @JvmStatic
         fun newInstance(param1: String,
                         param2: String,
+                        carId: Int,
                         carName: String,
                         carDetails: String,
                         carPrice: Int,
@@ -132,6 +188,7 @@ class DetailsFragment : Fragment() {
                 arguments = Bundle().apply {
                     putString(ARG_PARAM1, param1)
                     putString(ARG_PARAM2, param2)
+                    putInt("car_id", carId)
                     putString("car_name", carName)
                     putString("car_details", carDetails)
                     putInt("car_price", carPrice)

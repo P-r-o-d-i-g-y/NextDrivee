@@ -1,6 +1,7 @@
 package com.test.nextdrive.model
 
 data class Car(
+    val id: Int,
     val name: String,
     val details: String,
     val price: Int,

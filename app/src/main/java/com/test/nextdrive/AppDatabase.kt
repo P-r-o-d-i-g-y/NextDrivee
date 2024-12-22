@@ -10,10 +10,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-@Database(entities = [User::class, CarEntity::class], version = 3)
+@Database(entities = [User::class, CarEntity::class,FavoriteEntity::class ], version = 4)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun getDao(): UserDao
     abstract fun getCarDao(): CarDao
+    abstract fun getFavoriteDao(): FavoriteDao
 
     companion object {
         @Volatile

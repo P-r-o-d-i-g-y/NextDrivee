@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "cars")
 data class CarEntity(
     @PrimaryKey(autoGenerate = true)
-    var id: Int? = null,
+    var id: Int = 0,
     @ColumnInfo(name = "name")
     val name: String,
     @ColumnInfo(name = "brand")

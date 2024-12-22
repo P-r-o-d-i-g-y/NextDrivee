@@ -19,8 +19,8 @@ class BookmarksFragment : Fragment() {
 
     // Список избранных автомобилей
     private val favouritesList = listOf(
-        Car("S 500 Sedan", "Mercedes-Benz", 2500, R.drawable.iris,"A/T", "Электричество"),
-        Car("Tesla Model S", "Tesla", 3000, R.drawable.iris, "A/T","Бензин")
+        Car(1,"S 500 Sedan", "Mercedes-Benz", 2500, R.drawable.iris,"A/T", "Электричество"),
+        Car(2,"Tesla Model S", "Tesla", 3000, R.drawable.iris, "A/T","Бензин")
     )
 
     override fun onCreateView(

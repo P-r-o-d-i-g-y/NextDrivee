@@ -131,6 +131,7 @@ class HomeFragment : Fragment() {
                 carEntity.photo4?.let { carImages.add(getImageResId(it)) }
                 carEntity.photo5?.let { carImages.add(getImageResId(it)) }
                 Car(
+                    id = carEntity.id,
                     name = carEntity.name,
                     details = carEntity.brand,
                     price = carEntity.price,
@@ -160,6 +161,7 @@ class HomeFragment : Fragment() {
                         val fragment = DetailsFragment.newInstance(
                             param1 = "param1",
                             param2 = "param2",
+                            carId = car.id,
                             carName = car.name,
                             carDetails = car.details,
                             carPrice = car.price,
