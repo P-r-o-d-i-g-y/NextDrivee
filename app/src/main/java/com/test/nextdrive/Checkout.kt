@@ -164,6 +164,7 @@ class Checkout : AppCompatActivity() {
     // Сохранение аренды в базу данных
     private fun saveRentalToDb() {
         val days = calculateDays()
+
         val rental = RentalEntity(
             userId = userId,
             carId = carId,
