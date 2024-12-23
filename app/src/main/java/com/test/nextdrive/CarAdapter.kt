@@ -36,10 +36,10 @@ class CarAdapter(private var carList: List<Car>, private val onBookClick: (Car) 
         holder.carName.text = car.name
         holder.carBrand.text = car.details // Устанавливаем бренд автомобиля
         holder.carPrice.text = "${car.price}₽/день" // Устанавливаем цену автомобиля
-
         // Устанавливаем значения для трансмиссии и топлива
         holder.tvGearbox.text = car.transmission
         holder.tvFuel.text = car.fuel
+
 
 
         holder.bookButton.setOnClickListener { onBookClick(car) }

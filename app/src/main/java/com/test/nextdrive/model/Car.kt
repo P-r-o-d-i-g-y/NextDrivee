@@ -9,5 +9,5 @@ data class Car(
     val transmission: String,
     val fuel: String,
     val images: List<Int> = listOf(),
-    var isFavourite: Boolean = false
+    var isFavorite: Boolean = false
 )

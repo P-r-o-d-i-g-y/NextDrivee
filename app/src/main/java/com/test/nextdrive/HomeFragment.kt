@@ -37,13 +37,7 @@ class HomeFragment : Fragment() {
     private lateinit var carAdapter: CarAdapter
     private var allCars: List<Car> = listOf()
 
-//    private val carList = listOf(
-//        Car("S 500 Sedan", "Mercedes-Benz", 2500, R.drawable.iris, "A/T", "Бензин"),
-//        Car("E 300 Sedan", "Mercedes-Benz", 2000, R.drawable.iris, "M/T", "Дизель"),
-//        Car("C 200 Sedan", "Mercedes-Benz", 1500, R.drawable.iris, "A/T", "Бензин"),
-//        Car("Tesla Model S", "Tesla", 3000, R.drawable.iris, "A/T", "Электричество"),
-//        Car("BMW X5", "BMW", 2800, R.drawable.iris, "A/T", "Бензин")
-//    )
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

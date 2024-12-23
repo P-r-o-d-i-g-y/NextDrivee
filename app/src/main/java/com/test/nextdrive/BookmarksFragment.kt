@@ -61,6 +61,8 @@ class BookmarksFragment : Fragment() {
                         putString("car_details", car.details)
                         putInt("car_image", car.imageResId)
                         putInt("car_price", car.price)
+                        putInt("car_id", car.id)  // Добавляем car_id для проверки
+                        putBoolean("is_favorite", car.isFavorite)
                     }
                 }
                 parentFragmentManager.beginTransaction()
@@ -97,6 +99,9 @@ class BookmarksFragment : Fragment() {
                     carEntity.photo3?.let { carImages.add(getImageResId(it)) }
                     carEntity.photo4?.let { carImages.add(getImageResId(it)) }
                     carEntity.photo5?.let { carImages.add(getImageResId(it)) }
+
+                    // Проверяем избранное состояние
+                    val isFavorite = favoriteDao.isFavorite(getCurrentUserId(), carEntity.id) != null
                     Car(
                         id = carEntity.id,
                         name = carEntity.name,
@@ -105,7 +110,8 @@ class BookmarksFragment : Fragment() {
                         imageResId = getImageResId(carEntity.photo1),
                         transmission = carEntity.transmission,
                         fuel = carEntity.fuel,
-                        images = carImages
+                        images = carImages,
+                        isFavorite = isFavorite
                     )
                 }
 

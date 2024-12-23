@@ -72,7 +72,13 @@ class DetailsFragment : Fragment() {
         val view =  inflater.inflate(R.layout.fragment_details, container, false)
 
         val heartButton: ImageView = view.findViewById(R.id.mark_button)
-        val currentCarId = carId  // Получаем ID машины
+        val isFavoriteFromArgs = arguments?.getBoolean("is_favorite", false) ?: false
+        var isFavorite = isFavoriteFromArgs  // Сохраняем начальное состояние
+
+        // Устанавливаем начальное состояние сердечка
+        heartButton.setImageResource(
+            if (isFavorite) R.drawable.heart_mark_fill else R.drawable.heart_mark
+        )
 
         // Устанавливаем данные автомобил
         val carTitleTextView: TextView = view.findViewById(R.id.car_title)
@@ -100,14 +106,14 @@ class DetailsFragment : Fragment() {
             val db = AppDatabase.getDatabase(requireContext())
             val favoriteDao = db.getFavoriteDao()
             val userId = getCurrentUserId()  // Функция для получения текущего пользователя
-            val isFavorite = favoriteDao.isFavorite(userId, carId) != null
+            val isInFavorites  = favoriteDao.isFavorite(userId, carId) != null
+
+            isFavorite = isInFavorites
 
             CoroutineScope(Dispatchers.Main).launch {
-                if (isFavorite) {
-                    heartButton.setImageResource(R.drawable.heart_mark_fill)  // Заполненное сердце
-                } else {
-                    heartButton.setImageResource(R.drawable.heart_mark)  // Пустое сердце
-                }
+                heartButton.setImageResource(
+                    if (isFavorite) R.drawable.heart_mark_fill else R.drawable.heart_mark
+                )
             }
         }
 
@@ -119,20 +125,21 @@ class DetailsFragment : Fragment() {
                 val favoriteDao = db.getFavoriteDao()
                 val userId = getCurrentUserId()
 
-                val favorite = favoriteDao.isFavorite(userId, carId)
-
-                if (favorite == null) {
-                    favoriteDao.addToFavorites(FavoriteEntity(userId = userId, carId = carId))
-                    CoroutineScope(Dispatchers.Main).launch {
-                        heartButton.setImageResource(R.drawable.heart_mark_fill)
-                        Toast.makeText(requireContext(), "Добавлено в избранное", Toast.LENGTH_SHORT).show()
-                    }
-                } else {
+                if (isFavorite) {
                     favoriteDao.removeFromFavorites(userId, carId)
-                    CoroutineScope(Dispatchers.Main).launch {
-                        heartButton.setImageResource(R.drawable.heart_mark)
-                        Toast.makeText(requireContext(), "Удалено из избранного", Toast.LENGTH_SHORT).show()
-                    }
+                } else {
+                    favoriteDao.addToFavorites(FavoriteEntity(userId = userId, carId = carId))
+                }
+
+                isFavorite = !isFavorite
+
+                // Обновляем UI
+                CoroutineScope(Dispatchers.Main).launch {
+                    heartButton.setImageResource(
+                        if (isFavorite) R.drawable.heart_mark_fill else R.drawable.heart_mark
+                    )
+                    val message = if (isFavorite) "Добавлено в избранное" else "Удалено из избранного"
+                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
                 }
             }
         }
