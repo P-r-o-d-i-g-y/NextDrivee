@@ -63,6 +63,11 @@ class BookmarksFragment : Fragment() {
                         putInt("car_price", car.price)
                         putInt("car_id", car.id)  // Добавляем car_id для проверки
                         putBoolean("is_favorite", car.isFavorite)
+
+                        // Передаем список всех изображений
+                        car.images.forEachIndexed { index, resId ->
+                            putInt("car_image${index + 1}", resId)
+                        }
                     }
                 }
                 parentFragmentManager.beginTransaction()
