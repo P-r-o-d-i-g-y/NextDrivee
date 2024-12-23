@@ -57,10 +57,11 @@ class DetailsFragment : Fragment() {
             ).filter { resId -> resId != 0 } // Убираем пустые
 
 
-            // Логируем загруженные изображения
-            carImages.forEach { resId ->
-                Log.d("DetailsFragment", "Loaded image: $resId")
-            }
+
+//            // Логируем загруженные изображения
+//            carImages.forEach { resId ->
+//                Log.d("DetailsFragment", "Loaded image: $resId")
+//            }
         }
     }
 

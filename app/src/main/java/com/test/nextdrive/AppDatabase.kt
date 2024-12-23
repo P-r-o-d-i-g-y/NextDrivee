@@ -10,11 +10,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-@Database(entities = [User::class, CarEntity::class,FavoriteEntity::class ], version = 4)
+@Database(entities = [User::class, CarEntity::class,FavoriteEntity::class,RentalEntity::class ], version = 5)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun getDao(): UserDao
     abstract fun getCarDao(): CarDao
     abstract fun getFavoriteDao(): FavoriteDao
+    abstract fun getRentalDao(): RentalDao
 
     companion object {
         @Volatile
@@ -54,7 +55,7 @@ abstract class AppDatabase : RoomDatabase() {
             )
             db.execSQL(
                 "INSERT INTO cars (name, brand, price, description, location, transmission, fuel, year, photo1, photo2, photo3) " +
-                        "VALUES ('Tesla Model 3', 'Tesla', 3000, 'Electric SUV', 'Saint Petersburg', 'A/T', 'Электричество', 2019, 'tesla', 'tesla2', 'tesla4')"
+                        "VALUES ('Tesla Model 3', 'Tesla', 3000, 'Tesla Model 3 оснащена электрическим двигателем, который обеспечивает 460 лошадиных сил. Полный привод', 'Saint Petersburg', 'A/T', 'Электричество', 2019, 'tesla', 'tesla2', 'tesla4')"
             )
             // Добавляем автомобили из carList
             db.execSQL(

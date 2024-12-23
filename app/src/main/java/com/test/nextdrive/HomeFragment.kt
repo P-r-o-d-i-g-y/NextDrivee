@@ -124,15 +124,24 @@ class HomeFragment : Fragment() {
                 carEntity.photo3?.let { carImages.add(getImageResId(it)) }
                 carEntity.photo4?.let { carImages.add(getImageResId(it)) }
                 carEntity.photo5?.let { carImages.add(getImageResId(it)) }
+
+                // В карточке показываем просто имя
+                val carNameForCard = carEntity.name
+
+                // Формируем имя с годом выпуска
+                //val carNameWithYear = "${carEntity.name} (${carEntity.year})"
+
                 Car(
                     id = carEntity.id,
-                    name = carEntity.name,
-                    details = carEntity.brand,
+                    name = carNameForCard,  // Для карточки просто имя
+                    details = carEntity.brand,  // В адаптер передаем бренд
                     price = carEntity.price,
                     imageResId = getImageResId(carEntity.photo1),  // Функция для загрузки изображения
                     transmission = carEntity.transmission,
                     fuel = carEntity.fuel,
-                    images = carImages
+                    images = carImages,
+                    description = carEntity.description,  // Передаем полное описание для Details
+                    year = carEntity.year  // Передаем год для Details
                 )
             }
 
@@ -156,8 +165,8 @@ class HomeFragment : Fragment() {
                             param1 = "param1",
                             param2 = "param2",
                             carId = car.id,
-                            carName = car.name,
-                            carDetails = car.details,
+                            carName = "${car.name} (${car.year})",
+                            carDetails = car.description,
                             carPrice = car.price,
                             carImages = car.images  // Передаем все фото
                         )

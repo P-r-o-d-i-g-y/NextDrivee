@@ -57,8 +57,8 @@ class BookmarksFragment : Fragment() {
             onDetailsClick = { car ->
                 val fragment = DetailsFragment().apply {
                     arguments = Bundle().apply {
-                        putString("car_name", car.name)
-                        putString("car_details", car.details)
+                        putString("car_name", "${car.name} (${car.year})")
+                        putString("car_details", car.description)
                         putInt("car_image", car.imageResId)
                         putInt("car_price", car.price)
                         putInt("car_id", car.id)  // Добавляем car_id для проверки
@@ -107,15 +107,21 @@ class BookmarksFragment : Fragment() {
 
                     // Проверяем избранное состояние
                     val isFavorite = favoriteDao.isFavorite(getCurrentUserId(), carEntity.id) != null
+
+                    val carForCardName = carEntity.name
+                    val carForDetailsName = "${carEntity.name} (${carEntity.year})"
+
                     Car(
                         id = carEntity.id,
-                        name = carEntity.name,
+                        name = carForCardName,
                         details = carEntity.brand,
                         price = carEntity.price,
                         imageResId = getImageResId(carEntity.photo1),
                         transmission = carEntity.transmission,
                         fuel = carEntity.fuel,
                         images = carImages,
+                        description = carEntity.description,  // Передаем описание для Details
+                        year = carEntity.year,
                         isFavorite = isFavorite
                     )
                 }
