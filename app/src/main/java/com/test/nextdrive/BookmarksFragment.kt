@@ -47,6 +47,7 @@ class BookmarksFragment : Fragment() {
             onBookClick = { car ->
                 // Переход на Checkout активити
                 val intent = Intent(requireContext(), Checkout::class.java).apply {
+                    putExtra("car_id", car.id)
                     putExtra("car_name", car.name)
                     putExtra("car_details", car.details)
                     putExtra("car_image", car.imageResId)

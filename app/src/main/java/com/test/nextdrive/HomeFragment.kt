@@ -154,6 +154,7 @@ class HomeFragment : Fragment() {
                     carList,
                     onBookClick = { car ->
                         val intent = Intent(requireContext(), Checkout::class.java)
+                        intent.putExtra("car_id", car.id)
                         intent.putExtra("car_name", car.name)
                         intent.putExtra("car_details", car.details)
                         intent.putExtra("car_image", car.imageResId)

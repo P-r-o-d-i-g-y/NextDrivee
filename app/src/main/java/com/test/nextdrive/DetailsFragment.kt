@@ -149,6 +149,7 @@ class DetailsFragment : Fragment() {
         val bookButton: Button = view.findViewById(R.id.book_button)
         bookButton.setOnClickListener {
             val intent = Intent(requireContext(), Checkout::class.java).apply {
+                putExtra("car_id", carId)
                 putExtra("car_name", carName)
                 putExtra("car_details", carDetails)
                 putExtra("car_image", carImages[0])
