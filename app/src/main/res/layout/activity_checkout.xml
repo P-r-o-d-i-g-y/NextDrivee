@@ -214,7 +214,7 @@
                     android:id="@+id/days_book"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Аренда автомобиля х3 дня:"
+                    android:text="Аренда автомобиля х? дня:"
                     android:textSize="14sp"
                     android:textColor="#000000"
                     android:layout_weight="1"/>
@@ -237,7 +237,7 @@
                     android:id="@+id/days_book_insurance"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Страховка х3 дня:"
+                    android:text="Страховка х? дня:"
                     android:textSize="14sp"
                     android:textColor="#000000"
                     android:layout_weight="1"/>
