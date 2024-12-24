@@ -16,6 +16,24 @@
         android:theme="@style/Theme.NextDrive"
         tools:targetApi="31">
         <activity
+            android:name=".Success"
+            android:exported="false" />
+        <activity
+            android:name=".CarPhotos"
+            android:exported="false" />
+        <activity
+            android:name=".AddCar2"
+            android:exported="false" />
+        <activity
+            android:name=".AddCar1"
+            android:exported="false" />
+        <activity
+            android:name=".AddCar_1"
+            android:exported="false" />
+        <activity
+            android:name=".BecomeHost"
+            android:exported="false" />
+        <activity
             android:name=".BookingCar"
             android:exported="false" />
         <activity

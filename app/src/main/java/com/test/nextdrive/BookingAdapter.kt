@@ -7,7 +7,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.test.nextdrive.model.Booking
 
-class BookingAdapter(private var bookingList: List<Booking>,private val onItemClick: (Booking) -> Unit ) :
+class BookingAdapter(private var bookingList: List<Booking>,private val onItemClick: (Booking, Int) -> Unit ) :
     RecyclerView.Adapter<BookingAdapter.BookingViewHolder>() {
 
     inner class BookingViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -30,7 +30,7 @@ class BookingAdapter(private var bookingList: List<Booking>,private val onItemCl
 
         // Обработчик нажатия на item
         holder.itemView.setOnClickListener {
-            onItemClick(booking)
+            onItemClick(booking, booking.carId)
         }
     }
 
