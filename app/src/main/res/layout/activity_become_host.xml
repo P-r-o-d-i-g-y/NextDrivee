@@ -72,11 +72,11 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:paddingStart="10dp"
                     android:layout_marginTop="30dp"
                     android:text="Узнайте, что включает в себя становление арендодателем в приложении. Присоединяйтесь к тысячам владельцев, зарабатывающих в приложении."
                     android:textSize="16sp"
-                    android:textColor="#BA000000"
-                    android:layout_weight="1.3"/>
+                    android:textColor="#BA000000" />
 
 
 
@@ -128,19 +128,19 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:background="@drawable/rounded_background"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="20dp"
             android:padding="8dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="6"
-                android:layout_marginTop="50dp">
+                android:layout_marginTop="35dp">
                 <ImageView
                     android:layout_width="42dp"
                     android:layout_height="42dp"
                     android:layout_gravity="center"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/settings1" />
+                    android:src="@drawable/shield_check" />
             </LinearLayout>
             <LinearLayout
                 android:layout_marginBottom="10dp"
@@ -154,13 +154,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="0dp"
                     android:textStyle="bold"
-                    android:text="Как это работает"
+                    android:text="Политика страхования"
                     android:textColor="#000000"
                     android:textSize="18sp"/>
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Размещение бесплатное,  вы можете устанавливать свои цены, доступность и правила. Получение и возврат автомобиля просты, а оплата производится быстро после каждой поездки. "
+                    android:layout_marginTop="10dp"
+                    android:text="Доступны различные уровни защиты автомобиля на случай непредвиденных ситуаций."
                     android:textColor="#000000"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -171,13 +172,13 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:background="@drawable/rounded_background"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="20dp"
             android:padding="8dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="6"
-                android:layout_marginTop="50dp">
+                android:layout_marginTop="40dp">
                 <ImageView
                     android:layout_width="42dp"
                     android:layout_height="42dp"
@@ -197,13 +198,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="0dp"
                     android:textStyle="bold"
-                    android:text="Как это работает"
+                    android:text="Мы поддержим вас"
                     android:textColor="#000000"
                     android:textSize="18sp"/>
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Размещение бесплатное,  вы можете устанавливать свои цены, доступность и правила. Получение и возврат автомобиля просты, а оплата производится быстро после каждой поездки. "
+                    android:layout_marginTop="10dp"
+                    android:text="От проверки арендаторов до поддержки клиентов – вы всегда можете делиться своим автомобилем с уверенностью."
                     android:textColor="#000000"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -211,15 +213,15 @@
 
         <!-- Кнопка продолжить -->
         <android.widget.Button
-            android:id="@+id/continue_button"
+            android:id="@+id/start_button"
             android:layout_width="350dp"
             android:layout_height="55dp"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="50dp"
             android:layout_marginBottom="40dp"
             android:layout_marginLeft="20dp"
             android:background="@drawable/rounded_button"
             android:backgroundTint="#2A1246"
-            android:text="Продолжить"
+            android:text="Начать"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
             android:textSize="16sp"

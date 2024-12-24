@@ -53,14 +53,22 @@ class SettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Найти LinearLayout для "Мои бронирования" -------------СЮДА РЕАЛИЗОВАТЬ АЙДИ ПЕРЕДАЧУ
+
+        // Обработчик нажатия для add_car
+        val addCarLayout = view.findViewById<LinearLayout>(R.id.add_car)
+        addCarLayout.setOnClickListener {
+            val intent = Intent(requireContext(), BecomeHost::class.java)
+            startActivity(intent)
+        }
+
+
+        // Найти LinearLayout для "Мои бронирования"
         val reservationLayout = view.findViewById<LinearLayout>(R.id.reservation)
 
         reservationLayout.setOnClickListener {
             val intent = Intent(requireContext(), Bookings::class.java)
             startActivity(intent)
         }
-
 
 
         // Найти LinearLayout по ID

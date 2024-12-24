@@ -17,6 +17,9 @@ interface RentalDao {
     @Update
      fun updateRental(rental: RentalEntity)
 
+    @Query("SELECT * FROM rentals WHERE rentalId = :rentalId")
+    fun getRentalById(rentalId: Int): RentalEntity?
+
     @Query("DELETE FROM rentals WHERE rentalId = :rentalId")
      fun deleteRental(rentalId: Int)
 }

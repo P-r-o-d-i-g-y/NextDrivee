@@ -37,7 +37,7 @@ class Bookings : AppCompatActivity() {
         // Обработчик нажатия на кнопку "Назад"
         val backButton: View = findViewById(R.id.back)
         backButton.setOnClickListener {
-            finish()  // Закрываем CheckoutActivity и возвращаемся назад
+            finish() // Закрываем текущую активность, чтобы не добавлять её в стек
         }
 
         bookingsRecyclerView = findViewById(R.id.carRecyclerView)
@@ -53,7 +53,6 @@ class Bookings : AppCompatActivity() {
                 putExtra("car_name", booking.carName)
                 putExtra("car_brand", booking.carBrand)
                 putExtra("booking_details", booking.bookingDetails)
-                putExtra("booking_status", booking.bookingStatus)
             }
             startActivity(intent)
         }
@@ -84,28 +83,22 @@ class Bookings : AppCompatActivity() {
             val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
             val currentDate = Calendar.getInstance().time
 
-            val updatedRentals = rentals.map { rental ->
-                // Преобразуем строку в дату
+            rentals.forEach { rental ->
                 val endDate = dateFormat.parse(rental.endDate.substringAfter("08:00, ").trim())
-
-                // Проверяем статус аренды
                 val status = if (endDate != null && endDate.before(currentDate)) {
                     "Аренда завершена"
                 } else {
                     "Активна"
                 }
 
-                // Обновляем статус в базе данных, если он изменился
-                if (rental.status != status) {
-                    rentalDao.updateRental(rental.copy(status = status))
-                }
-
-                // Создаем объект для отображения
+            }
+            // Повторно получаем данные из базы после обновления
+            val updatedRentals = rentalDao.getRentalsByUserId(userId).map { rental ->
                 Booking(
                     carName = getCarNameById(rental.carId),
                     carBrand = getCarBrandById(rental.carId),
                     bookingDetails = rental.startDate,
-                    bookingStatus = status,
+                    bookingStatus = rental.status,  // Используем статус напрямую из базы
                     carId = rental.carId
                 )
             }
@@ -113,17 +106,7 @@ class Bookings : AppCompatActivity() {
             // Обновляем UI в главном потоке
             CoroutineScope(Dispatchers.Main).launch {
                 bookingList = updatedRentals
-                bookingAdapter = BookingAdapter(bookingList) { booking, carId ->
-                    val intent = Intent(this@Bookings, BookingCar::class.java).apply {
-                        putExtra("car_id", carId)
-                        putExtra("car_name", booking.carName)
-                        putExtra("car_brand", booking.carBrand)
-                        putExtra("booking_details", booking.bookingDetails)
-                        putExtra("booking_status", booking.bookingStatus)
-                    }
-                    startActivity(intent)
-                }
-                bookingsRecyclerView.adapter = bookingAdapter
+                bookingAdapter.updateList(bookingList)
 
                 // Если список пустой, показываем уведомление
                 if (updatedRentals.isEmpty()) {

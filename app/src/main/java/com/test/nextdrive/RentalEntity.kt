@@ -17,5 +17,5 @@ data class RentalEntity(
     @ColumnInfo(name = "endDate")
     val endDate: String,
     @ColumnInfo(name = "status")
-    val status: String  // Например, "Активна", "Завершена"
+    val status: String  // Например, "Активна"
 )

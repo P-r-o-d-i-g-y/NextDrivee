@@ -1,5 +1,6 @@
 package com.test.nextdrive
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -18,7 +19,7 @@ import java.text.SimpleDateFormat
 
 //ДОРАБОТАТЬ
 //показывать список "мои бронирования" в порядке возрастания по номеру бронирования
-//занесение статуса в детали бронирования и возможность отмены бронирования с поставление статуса в бд
+
 
 
 
@@ -35,12 +36,17 @@ class BookingCar : AppCompatActivity() {
     private lateinit var userNumberTextView: TextView
     private lateinit var bookingStatusTextView: TextView
     private lateinit var totalDaysTextView: TextView
+    private lateinit var total2DaysTextView: TextView
     private lateinit var totalPriceTextView: TextView
+    private lateinit var priceTextView: TextView
     private lateinit var bookingIdTextView: TextView
     private lateinit var carImageView: ImageView
+    private lateinit var cancelBookingButton: Button
 
     private var carId: Int = -1
     private var userId: Int = -1
+    private var rentalId: Int = -1
+    private var currentStatus: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,10 +65,6 @@ class BookingCar : AppCompatActivity() {
         val bookingStatus = intent.getStringExtra("booking_status")  // Получаем статус
 
         // Устанавливаем значения в TextView
-
-
-        val cancelBookingButton: Button = findViewById(R.id.continue_button)
-
         carNameTextView = findViewById(R.id.tv_car_name)
         carBrandTextView = findViewById(R.id.tv_car_brand)
         carPriceTextView = findViewById(R.id.carPrice)
@@ -73,11 +75,15 @@ class BookingCar : AppCompatActivity() {
         userNumberTextView = findViewById(R.id.user_number)
         bookingStatusTextView = findViewById(R.id.tv_booking_status)
         totalDaysTextView = findViewById(R.id.book_days)
+        total2DaysTextView = findViewById(R.id.book_days_2)
+        priceTextView = findViewById(R.id.car_price)
         totalPriceTextView = findViewById(R.id.total_price)
         bookingIdTextView = findViewById(R.id.login_title)
         carImageView = findViewById(R.id.carImage)
+        cancelBookingButton = findViewById(R.id.continue_button)
 
         carId = intent.getIntExtra("car_id", -1)
+        rentalId = intent.getIntExtra("rental_id", -1)
         userId = getCurrentUserId()
 
         loadBookingData()
@@ -85,32 +91,22 @@ class BookingCar : AppCompatActivity() {
         // Обработчик нажатия на кнопку "Назад"
         val backButton: View = findViewById(R.id.back)
         backButton.setOnClickListener {
-            finish()  // Закрываем CheckoutActivity и возвращаемся назад
+            val intent = Intent(this, Bookings::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP // Закрываем все предыдущие активности, кроме Bookings
+            startActivity(intent)
+            finish() // Закрываем текущую активность, чтобы не добавлять её в стек
+        }
+        cancelBookingButton.setOnClickListener {
+            cancelBooking()
         }
 
     }
-    // Метод для деактивации кнопки и изменения её вида
-    private fun disableCancelButton(button: Button) {
-        button.apply {
-            isEnabled = false
-            text = "Отменено"
-            setTextColor(ContextCompat.getColor(context, android.R.color.white))
-            backgroundTintList = ContextCompat.getColorStateList(context, android.R.color.darker_gray)
-        }
-    }
-    private fun disableButton(button: Button) {
-        button.apply {
-            isEnabled = false
-            text = "Завершено"
-            setTextColor(ContextCompat.getColor(context, android.R.color.white))
-            backgroundTintList = ContextCompat.getColorStateList(context, android.R.color.darker_gray)
-        }
-    }
+
     private fun loadBookingData() {
         CoroutineScope(Dispatchers.IO).launch {
             val db = AppDatabase.getDatabase(applicationContext)
             val car = db.getCarDao().getCarById(carId)
-            val rental = db.getRentalDao().getRentalsByUserId(userId).firstOrNull { it.carId == carId }
+            val rental = db.getRentalDao().getRentalById(rentalId)
             val user = db.getDao().getUserById(userId)
 
             CoroutineScope(Dispatchers.Main).launch {
@@ -125,13 +121,76 @@ class BookingCar : AppCompatActivity() {
 
                 val days = calculateDays(rental?.startDate, rental?.endDate)
                 totalDaysTextView.text = "Аренда x${days} дней"
+                total2DaysTextView.text = "Страховка  х${days} дня:                             300Р/день"
+                priceTextView.text = "${car?.price ?: 0}₽"
                 totalPriceTextView.text = "${(car?.price ?: 0) * days + (300 * days)}₽"
 
                 bookingIdTextView.text = "Бронирование #${String.format("%06d", rental?.rentalId ?: 0)}"
 
                 val imageResId = car?.photo1?.let { getImageResId(it) } ?: R.drawable.iris
                 carImageView.setImageResource(imageResId)
+
+                if (rental != null) {
+                    rentalId = rental.rentalId
+                    currentStatus = rental.status
+
+                    CoroutineScope(Dispatchers.Main).launch {
+                        carNameTextView.text = car?.name ?: "Неизвестный автомобиль"
+                        bookingStatusTextView.text = currentStatus
+
+                        when (currentStatus) {
+                            "Активно" -> {
+                                cancelBookingButton.isEnabled = true
+                                cancelBookingButton.text = "Отменить бронирование"
+                                cancelBookingButton.setTextColor(
+                                    ContextCompat.getColor(
+                                        this@BookingCar,
+                                        android.R.color.white
+                                    )
+                                )
+                                cancelBookingButton.backgroundTintList =
+                                    ContextCompat.getColorStateList(
+                                        this@BookingCar,
+                                        android.R.color.holo_red_light
+                                    )
+                            }
+
+                            "Аренда завершена" -> disableButton(cancelBookingButton, "Завершено")
+                            "Аренда отменена" -> disableButton(cancelBookingButton, "Отменено")
+                        }
+                    }
+
+                }
             }
+        }
+    }
+    private fun cancelBooking() {
+        CoroutineScope(Dispatchers.IO).launch {
+            val db = AppDatabase.getDatabase(applicationContext)
+            val rentalDao = db.getRentalDao()
+            val existingRental = rentalDao.getRentalsByUserId(userId).firstOrNull { it.rentalId == rentalId }
+
+            if (existingRental != null) {
+                val updatedRental = existingRental.copy(
+                    status = "Аренда отменена"
+                )
+
+                rentalDao.updateRental(updatedRental)
+
+                CoroutineScope(Dispatchers.Main).launch {
+                    bookingStatusTextView.text = "Аренда отменена"
+                    disableButton(cancelBookingButton, "Отменено")
+                }
+            }
+        }
+    }
+
+    private fun disableButton(button: Button, text: String) {
+        button.apply {
+            isEnabled = false
+            this.text = text
+            setTextColor(ContextCompat.getColor(context, android.R.color.white))
+            backgroundTintList = ContextCompat.getColorStateList(context, android.R.color.darker_gray)
         }
     }
 
