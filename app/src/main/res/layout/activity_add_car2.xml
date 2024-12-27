@@ -76,29 +76,115 @@
 
 
 
-        <!-- Электронная почта -->
         <TextView
-            android:id="@+id/email"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="20dp"
             android:text="Год выпуска"
             android:textColor="#404040"
             android:textSize="16sp" />
         <EditText
-            android:id="@+id/location_input"
+            android:id="@+id/year_input"
             android:layout_width="match_parent"
             android:layout_height="51dp"
             android:layout_marginTop="8dp"
             android:background="@drawable/rounded_input"
             android:hint="Год"
-            android:inputType="textEmailAddress"
-            android:autofillHints="emailAddress"
             android:padding="10dp"
-            android:textColorHint="#667085"
+            android:textColorHint="#C7667085"
             android:textSize="18sp"
             android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="15dp"
+            android:text="Марка автомобиля"
+            android:textColor="#404040"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/brand_input"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Марка"
+            android:padding="10dp"
+            android:textColorHint="#C7667085"
+            android:textSize="18sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="15dp"
+            android:text="Модель"
+            android:textColor="#404040"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/name_input"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Модель"
+            android:padding="10dp"
+            android:textColorHint="#C7667085"
+            android:textSize="18sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"
+            />
+
+        <Spinner
+            android:id="@+id/gearbox_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:padding="10dp"
+            android:textSize="18sp"
+            android:spinnerMode="dropdown"/>
+        <EditText
+            android:id="@+id/mileage_input"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Пробег"
+            android:padding="10dp"
+            android:textColorHint="#C7667085"
+            android:textSize="18sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="20dp"
+            android:text="Добавьте описание"
+            android:textColor="#404040"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/description_input"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Пожалуйста, добавьте дополнительную информацию о вашем автомобиле, которая может быть интересна арендатору. Например, о внутреннем оформлении, мощности и других особенностях вашего автомобиля."
+            android:padding="5dp"
+            android:gravity="start|top"
+            android:textColorHint="#C7667085"
+            android:textSize="16sp"
             android:ellipsize="end"
             android:imeOptions="actionDone"
             />

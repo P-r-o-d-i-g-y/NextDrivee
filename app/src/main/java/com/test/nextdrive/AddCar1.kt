@@ -5,10 +5,12 @@ import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
@@ -27,22 +29,30 @@ class AddCar1 : AppCompatActivity() {
         val locationInput: EditText = findViewById(R.id.location_input)
 
         // Делаем кнопку серой и неактивной по умолчанию
-        nextButton.isEnabled = false
-//        nextButton.setBackgroundColor(Color.parseColor("#D3D3D3")) // Серый цвет
+        disableButton(nextButton)
 
-//        // Добавляем слушатель текста
-//        locationInput.addTextChangedListener(object : TextWatcher {
-//            override fun afterTextChanged(s: Editable?) {
-//                val isNotEmpty = s.toString().trim().isNotEmpty()
-//
-//                // Активируем кнопку, если текст есть
-//                nextButton.isEnabled = isNotEmpty
-//
-//            }
-//
-//            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-//            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-//        })
+        val backButton: View = findViewById(R.id.back)
+        backButton.setOnClickListener {
+            finish()  // Закрывает текущую активность и возвращает к предыдущей
+        }
+
+
+        // Слушатель текста для поля ввода
+        locationInput.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                val isNotEmpty = s.toString().trim().isNotEmpty()
+
+                if (isNotEmpty) {
+                    enableButton(nextButton)
+                } else {
+                    disableButton(nextButton)
+                }
+            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
+
+
         // Обработчик нажатия на кнопку "Далее"
         nextButton.setOnClickListener {
             val location = locationInput.text.toString().trim()
@@ -53,4 +63,18 @@ class AddCar1 : AppCompatActivity() {
             startActivity(intent)
         }
     }
+    // Метод для отключения и перекраски кнопки в серый
+    private fun disableButton(button: Button) {
+        button.isEnabled = false
+        button.setTextColor(ContextCompat.getColor(this, android.R.color.white))
+        button.backgroundTintList = ContextCompat.getColorStateList(this, android.R.color.darker_gray)
+    }
+
+    // Метод для активации кнопки и возврата к изначальному цвету
+    private fun enableButton(button: Button) {
+        button.isEnabled = true
+        button.setTextColor(ContextCompat.getColor(this, android.R.color.white))
+        button.backgroundTintList = ContextCompat.getColorStateList(this, R.color.purple_700) // Изначальный цвет
+    }
+
 }
