@@ -1,12 +1,13 @@
 package com.test.nextdrive
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 
-class CarImageAdapter(private val images: List<Int>) :
+class CarImageAdapter(private val images: List<Any>) :
     RecyclerView.Adapter<CarImageAdapter.CarImageViewHolder>() {
 
     inner class CarImageViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -20,7 +21,11 @@ class CarImageAdapter(private val images: List<Int>) :
     }
 
     override fun onBindViewHolder(holder: CarImageViewHolder, position: Int) {
-        holder.carImage.setImageResource(images[position])
+        val item = images[position]
+        when (item) {
+            is Int -> holder.carImage.setImageResource(item)  // drawable
+            is Uri -> holder.carImage.setImageURI(item)       // внутреннее хранилище
+        }
     }
 
     override fun getItemCount(): Int = images.size

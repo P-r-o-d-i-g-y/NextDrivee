@@ -2,6 +2,7 @@ package com.test.nextdrive
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -34,7 +35,7 @@ class DetailsFragment : Fragment() {
     private var carId: Int = -1
     private var carName: String? = null
     private var carDetails: String? = null
-    private var carImages: List<Int> = listOf()
+    private var carImages: List<Any> = listOf()
     private var carPrice: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,12 +50,12 @@ class DetailsFragment : Fragment() {
 
             // Извлекаем массив изображений
             carImages = listOf(
-                it.getInt("car_image", 0),
-                it.getInt("car_image2", 0),
-                it.getInt("car_image3", 0),
-                it.getInt("car_image4", 0),
-                it.getInt("car_image5", 0)
-            ).filter { resId -> resId != 0 } // Убираем пустые
+                it.getParcelable<Uri>("car_image") ?: it.getInt("car_image", 0),
+                it.getParcelable<Uri>("car_image2") ?: it.getInt("car_image2", 0),
+                it.getParcelable<Uri>("car_image3") ?: it.getInt("car_image3", 0),
+                it.getParcelable<Uri>("car_image4") ?: it.getInt("car_image4", 0),
+                it.getParcelable<Uri>("car_image5") ?: it.getInt("car_image5", 0)
+            ).filterNotNull()  // Убираем null
 
 
 
@@ -152,7 +153,7 @@ class DetailsFragment : Fragment() {
                 putExtra("car_id", carId)
                 putExtra("car_name", carName)
                 putExtra("car_details", carDetails)
-                putExtra("car_image", carImages[0])
+                //putExtra("car_image", carImages[0])
                 putExtra("car_price", carPrice)
             }
             startActivity(intent)
@@ -192,23 +193,26 @@ class DetailsFragment : Fragment() {
                         carName: String,
                         carDetails: String,
                         carPrice: Int,
-                        carImages: List<Int>
+                        carImages: List<Any>
         ) = DetailsFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                    putInt("car_id", carId)
-                    putString("car_name", carName)
-                    putString("car_details", carDetails)
-                    putInt("car_price", carPrice)
+            arguments = Bundle().apply {
+                putString(ARG_PARAM1, param1)
+                putString(ARG_PARAM2, param2)
+                putInt("car_id", carId)
+                putString("car_name", carName)
+                putString("car_details", carDetails)
+                putInt("car_price", carPrice)
 
-                    carImages.forEachIndexed { index, resId ->
-                        putInt("car_image${if (index == 0) "" else index + 1}", resId)
-                        Log.d("DetailsFragment", "Added image: car_image${if (index == 0) "" else index + 1} = $resId")
-
+                carImages.forEachIndexed { index, image ->
+                    when (image) {
+                        is Int -> putInt("car_image${if (index == 0) "" else index + 1}", image)
+                        is Uri -> putParcelable(
+                            "car_image${if (index == 0) "" else index + 1}",
+                            image
+                        )
                     }
                 }
             }
-
+        }
     }
 }

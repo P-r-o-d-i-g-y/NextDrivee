@@ -1,6 +1,7 @@
 package com.test.nextdrive
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -16,6 +17,7 @@ import com.test.nextdrive.model.Car
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.io.File
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -70,7 +72,7 @@ class HomeFragment : Fragment() {
                 val intent = Intent(requireContext(), Checkout::class.java)
                 intent.putExtra("car_name", car.name)
                 intent.putExtra("car_details", car.details)
-                intent.putExtra("car_image", car.imageResId)
+                //intent.putExtra("car_image", car.imageResId)
                 intent.putExtra("car_price", car.price)
                 startActivity(intent)
             },
@@ -79,7 +81,7 @@ class HomeFragment : Fragment() {
                     arguments = Bundle().apply {
                         putString("car_name", car.name)
                         putString("car_details", car.details)
-                        putInt("car_image", car.imageResId)
+                        //putInt("car_image", car.imageResId)
                         putInt("car_price", car.price)
                     }
                 }
@@ -118,35 +120,32 @@ class HomeFragment : Fragment() {
         CoroutineScope(Dispatchers.IO).launch {
             val carsFromDb = carDao.getAllCars()
             val carList = carsFromDb.map { carEntity ->
-                val carImages = mutableListOf<Int>()
+                val carImages = mutableListOf<Any>()
+
                 carEntity.photo1?.let { carImages.add(getImageResId(it)) }
                 carEntity.photo2?.let { carImages.add(getImageResId(it)) }
                 carEntity.photo3?.let { carImages.add(getImageResId(it)) }
                 carEntity.photo4?.let { carImages.add(getImageResId(it)) }
                 carEntity.photo5?.let { carImages.add(getImageResId(it)) }
 
-                // В карточке показываем просто имя
-                val carNameForCard = carEntity.name
-
-                // Формируем имя с годом выпуска
-                //val carNameWithYear = "${carEntity.name} (${carEntity.year})"
-
                 Car(
                     id = carEntity.id,
-                    name = carNameForCard,  // Для карточки просто имя
-                    details = carEntity.brand,  // В адаптер передаем бренд
+                    name = carEntity.name,
+                    details = carEntity.brand,
                     price = carEntity.price,
-                    imageResId = getImageResId(carEntity.photo1),  // Функция для загрузки изображения
+                    imageResId = getImageResId(carEntity.photo1),
                     transmission = carEntity.transmission,
                     fuel = carEntity.fuel,
                     images = carImages,
-                    description = carEntity.description,  // Передаем полное описание для Details
-                    year = carEntity.year  // Передаем год для Details
+                    description = carEntity.description,
+                    year = carEntity.year
                 )
             }
 
-            // Сохраняем полный список автомобилей
             allCars = carList
+            CoroutineScope(Dispatchers.Main).launch {
+                carAdapter.updateList(carList)
+            }
 
             // Обновляем адаптер в главном потоке
             CoroutineScope(Dispatchers.Main).launch {
@@ -157,7 +156,7 @@ class HomeFragment : Fragment() {
                         intent.putExtra("car_id", car.id)
                         intent.putExtra("car_name", car.name)
                         intent.putExtra("car_details", car.details)
-                        intent.putExtra("car_image", car.imageResId)
+                        //intent.putExtra("car_image", car.imageResId)
                         intent.putExtra("car_price", car.price)
                         startActivity(intent)
                     },
@@ -183,11 +182,21 @@ class HomeFragment : Fragment() {
     }
 
     // Функция для получения ID изображения из drawable
-    private fun getImageResId(photoName: String?): Int {
+    private fun getImageResId(photoName: String?): Any {
         return if (photoName != null) {
-            requireContext().resources.getIdentifier(photoName, "drawable", requireContext().packageName)
+            val resId = requireContext().resources.getIdentifier(photoName, "drawable", requireContext().packageName)
+            if (resId != 0) {
+                resId  // Возвращаем ID ресурса из drawable
+            } else {
+                val file = File(photoName)
+                if (file.exists()) {
+                    Uri.fromFile(file)  // Возвращаем Uri для файла из внутреннего хранилища
+                } else {
+                    R.drawable.tesla5  // Заглушка, если файл не найден
+                }
+            }
         } else {
-            R.drawable.tesla5  // Заглушка для автомобилей без фото
+            R.drawable.tesla5  // Заглушка по умолчанию
         }
     }
 

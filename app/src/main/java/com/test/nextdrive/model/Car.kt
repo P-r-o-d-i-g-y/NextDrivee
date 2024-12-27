@@ -5,10 +5,10 @@ data class Car(
     val name: String,
     val details: String,
     val price: Int,
-    val imageResId: Int,
+    val imageResId: Any,
     val transmission: String,
     val fuel: String,
-    val images: List<Int> = listOf(),
+    val images: List<Any>,
     var isFavorite: Boolean = false,
     val description: String,  // Добавляем описание для Details
     val year: Int  // Добавляем год

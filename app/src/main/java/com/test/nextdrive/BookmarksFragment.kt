@@ -2,6 +2,7 @@ package com.test.nextdrive
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -14,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.io.File
 
 
 class BookmarksFragment : Fragment() {
@@ -50,7 +52,7 @@ class BookmarksFragment : Fragment() {
                     putExtra("car_id", car.id)
                     putExtra("car_name", car.name)
                     putExtra("car_details", car.details)
-                    putExtra("car_image", car.imageResId)
+                    //putExtra("car_image", car.imageResId)
                     putExtra("car_price", car.price)
                 }
                 startActivity(intent)
@@ -60,14 +62,17 @@ class BookmarksFragment : Fragment() {
                     arguments = Bundle().apply {
                         putString("car_name", "${car.name} (${car.year})")
                         putString("car_details", car.description)
-                        putInt("car_image", car.imageResId)
+                        //putInt("car_image", car.imageResId)
                         putInt("car_price", car.price)
                         putInt("car_id", car.id)  // Добавляем car_id для проверки
                         putBoolean("is_favorite", car.isFavorite)
 
                         // Передаем список всех изображений
-                        car.images.forEachIndexed { index, resId ->
-                            putInt("car_image${index + 1}", resId)
+                        car.images.forEachIndexed { index, res  ->
+                            when (res) {
+                                is Int -> arguments?.putInt("car_image${index + 1}", res)
+                                is Uri -> arguments?.putString("car_image${index + 1}", res.toString())  // Сохраняем Uri как строку
+                            }
                         }
                     }
                 }
@@ -99,7 +104,7 @@ class BookmarksFragment : Fragment() {
 
                 // Преобразуем CarEntity в Car
                 val favouriteCars = carEntities.map { carEntity ->
-                    val carImages = mutableListOf<Int>()
+                    val carImages = mutableListOf<Any>()
                     carEntity.photo1?.let { carImages.add(getImageResId(it)) }
                     carEntity.photo2?.let { carImages.add(getImageResId(it)) }
                     carEntity.photo3?.let { carImages.add(getImageResId(it)) }
@@ -148,11 +153,21 @@ class BookmarksFragment : Fragment() {
         val sharedPref = requireContext().getSharedPreferences("NextDrivePrefs", Context.MODE_PRIVATE)
         return sharedPref.getInt("USER_ID", -1)  // -1 если ID не найден
     }
-    private fun getImageResId(photoName: String?): Int {
+    private fun getImageResId(photoName: String?): Any {
         return if (photoName != null) {
-            requireContext().resources.getIdentifier(photoName, "drawable", requireContext().packageName)
+            val resId = requireContext().resources.getIdentifier(photoName, "drawable", requireContext().packageName)
+            if (resId != 0) {
+                resId  // Возвращаем ID ресурса из drawable
+            } else {
+                val file = File(photoName)
+                if (file.exists()) {
+                    Uri.fromFile(file)  // Возвращаем Uri для файла из внутреннего хранилища
+                } else {
+                    R.drawable.tesla5  // Заглушка, если файл не найден
+                }
+            }
         } else {
-            R.drawable.iris
+            R.drawable.tesla5  // Заглушка по умолчанию
         }
     }
 }

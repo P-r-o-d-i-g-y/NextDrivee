@@ -1,6 +1,7 @@
 package com.test.nextdrive
 
 import android.content.Intent
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -32,7 +33,14 @@ class CarAdapter(private var carList: List<Car>, private val onBookClick: (Car) 
 
     override fun onBindViewHolder(holder: CarViewHolder, position: Int) {
         val car = carList[position]
-        holder.carImage.setImageResource(car.imageResId)
+
+        // Проверяем тип imageResId и устанавливаем изображение соответствующим методом
+        when (val image = car.imageResId) {
+            is Int -> holder.carImage.setImageResource(image)  // Ресурс drawable
+            is Uri -> holder.carImage.setImageURI(image)       // Uri из внутреннего хранилища
+            is String -> holder.carImage.setImageURI(Uri.parse(image))  // Путь в виде строки
+            else -> holder.carImage.setImageResource(R.drawable.iris)  // Заглушка по умолчанию
+        }
         holder.carName.text = car.name
         holder.carBrand.text = car.details // Устанавливаем бренд автомобиля
         holder.carPrice.text = "${car.price}₽/день" // Устанавливаем цену автомобиля
