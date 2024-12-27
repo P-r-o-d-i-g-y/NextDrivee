@@ -16,5 +16,20 @@ class CarPhotos : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val carLocation = intent.getStringExtra("car_location")
+        val year = intent.getStringExtra("year")
+        val brand = intent.getStringExtra("brand")
+        val name = intent.getStringExtra("name")
+        val gearbox = intent.getStringExtra("gearbox")
+        val mileage = intent.getStringExtra("mileage")
+        val description = intent.getStringExtra("description")
+
+
+
+
+
+
+
+
     }
 }

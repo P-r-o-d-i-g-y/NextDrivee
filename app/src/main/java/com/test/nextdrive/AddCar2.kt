@@ -18,56 +18,46 @@ import android.widget.TextView
 import android.view.ViewGroup
 
 class AddCar2 : AppCompatActivity() {
+
     private lateinit var yearInput: EditText
     private lateinit var brandInput: EditText
     private lateinit var nameInput: EditText
+    private lateinit var gearboxSpinner: Spinner
     private lateinit var mileageInput: EditText
     private lateinit var descriptionInput: EditText
     private lateinit var nextButton: Button
-    private lateinit var gearboxSpinner: Spinner
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_add_car2)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        // Получение переданного значения из Intent
+
         val carLocation = intent.getStringExtra("car_location")
 
         // Инициализация полей ввода
         yearInput = findViewById(R.id.year_input)
         brandInput = findViewById(R.id.brand_input)
         nameInput = findViewById(R.id.name_input)
+        gearboxSpinner = findViewById(R.id.gearbox_spinner)
         mileageInput = findViewById(R.id.mileage_input)
         descriptionInput = findViewById(R.id.description_input)
         nextButton = findViewById(R.id.login_button)
 
-        // Слушатель для проверки заполнения полей
-        val textWatcher = object : android.text.TextWatcher {
-            override fun afterTextChanged(s: android.text.Editable?) {
-                checkFields()
-            }
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-        }
-
-        val gearboxSpinner: Spinner = findViewById(R.id.gearbox_spinner)
-        // Создаем список с hint и вариантами
         val gearboxOptions = arrayOf("Трансмиссия", "M/T", "A/T")
 
-        // Создаем адаптер
         val adapter = object : ArrayAdapter<String>(
             this,
             android.R.layout.simple_spinner_dropdown_item,
             gearboxOptions
         ) {
             override fun isEnabled(position: Int): Boolean {
-                return position != 0  // Делаем первый элемент (hint) неактивным
+                return position != 0  // Неактивная подсказка
             }
 
             override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
@@ -82,13 +72,21 @@ class AddCar2 : AppCompatActivity() {
             }
         }
 
-        // Применяем адаптер к Spinner
         gearboxSpinner.adapter = adapter
-
-        // Устанавливаем подсказку по умолчанию
         gearboxSpinner.setSelection(0)
 
 
+
+        // Слушатель для проверки заполнения полей
+        val textWatcher = object : android.text.TextWatcher {
+            override fun afterTextChanged(s: android.text.Editable?) {
+                checkFields()
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        }
 
         // Привязываем слушатель к каждому полю
         yearInput.addTextChangedListener(textWatcher)
@@ -102,7 +100,14 @@ class AddCar2 : AppCompatActivity() {
             val isValid = validateFields()
             if (isValid) {
                 val intent = Intent(this, CarPhotos::class.java)
+                // Собираем данные из полей
                 intent.putExtra("car_location", carLocation)
+                intent.putExtra("year", yearInput.text.toString().trim())
+                intent.putExtra("brand", brandInput.text.toString().trim())
+                intent.putExtra("name", nameInput.text.toString().trim())
+                intent.putExtra("gearbox", gearboxSpinner.selectedItem.toString())
+                intent.putExtra("mileage", mileageInput.text.toString().trim())
+                intent.putExtra("description", descriptionInput.text.toString().trim())
                 startActivity(intent)
             } else {
                 Toast.makeText(this, "Пожалуйста, заполните все поля.", Toast.LENGTH_SHORT).show()
@@ -113,8 +118,8 @@ class AddCar2 : AppCompatActivity() {
         backButton.setOnClickListener {
             finish()
         }
-
     }
+
     // Проверка, что все поля заполнены
     private fun checkFields() {
         val isAllFilled = yearInput.text.toString().trim().isNotEmpty() &&
@@ -124,11 +129,11 @@ class AddCar2 : AppCompatActivity() {
                 mileageInput.text.toString().trim().isNotEmpty() &&
                 descriptionInput.text.toString().trim().isNotEmpty()
 
-        if (isAllFilled) {
-            enableButton(nextButton)
-        } else {
-            disableButton(nextButton)
-        }
+//        if (isAllFilled) {
+//            enableButton(nextButton)
+//        } else {
+//            disableButton(nextButton)
+//        }
     }
 
     // Проверка и установка обводки в случае ошибки
@@ -183,17 +188,4 @@ class AddCar2 : AppCompatActivity() {
         editText.background = drawable
     }
 
-    // Отключить кнопку и перекрасить в серый
-    private fun disableButton(button: Button) {
-        button.isEnabled = false
-       // button.setTextColor(ContextCompat.getColor(this, android.R.color.white))
-       // button.backgroundTintList = ContextCompat.getColorStateList(this, android.R.color.darker_gray)
-    }
-
-    // Активировать кнопку и вернуть цвет
-    private fun enableButton(button: Button) {
-        button.isEnabled = true
-        //button.setTextColor(ContextCompat.getColor(this, android.R.color.white))
-       // button.backgroundTintList = ContextCompat.getColorStateList(this, R.color.purple_700)
-    }
 }
