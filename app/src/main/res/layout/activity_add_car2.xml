@@ -158,7 +158,7 @@
             android:layout_height="51dp"
             android:layout_marginTop="10dp"
             android:background="@drawable/rounded_input"
-            android:hint="Пробег"
+            android:hint="Вид топлива"
             android:padding="10dp"
             android:textColorHint="#C7667085"
             android:textSize="18sp"

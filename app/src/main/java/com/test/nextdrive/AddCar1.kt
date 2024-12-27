@@ -15,6 +15,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class AddCar1 : AppCompatActivity() {
+
+    private var priceValue: Int? = null  // Переменная для хранения цены
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -27,6 +30,8 @@ class AddCar1 : AppCompatActivity() {
         // Находим кнопку и поле ввода
         val nextButton = findViewById<Button>(R.id.login_button)
         val locationInput: EditText = findViewById(R.id.location_input)
+        val priceInput: EditText = findViewById(R.id.price_input)
+
 
         // Делаем кнопку серой и неактивной по умолчанию
         disableButton(nextButton)
@@ -37,16 +42,26 @@ class AddCar1 : AppCompatActivity() {
         }
 
 
-        // Слушатель текста для поля ввода
+        // Слушатель текста для поля локации
         locationInput.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
-                val isNotEmpty = s.toString().trim().isNotEmpty()
+                checkFields(locationInput, priceInput, nextButton)
+            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
+        // Слушатель текста для поля цены
+        priceInput.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                val priceText = s.toString().trim()
 
-                if (isNotEmpty) {
-                    enableButton(nextButton)
+                if (priceText.isNotEmpty() && priceText.all { it.isDigit() }) {
+                    priceValue = priceText.toInt()  // Преобразуем в Int
                 } else {
-                    disableButton(nextButton)
+                    priceValue = null
                 }
+
+                checkFields(locationInput, priceInput, nextButton)
             }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
@@ -60,7 +75,20 @@ class AddCar1 : AppCompatActivity() {
             // Переход на следующую активность с передачей введенного адреса
             val intent = Intent(this, AddCar2::class.java)
             intent.putExtra("car_location", location)  // Передаем текст адреса
+            intent.putExtra("car_price", priceValue)
             startActivity(intent)
+        }
+    }
+    // Проверка заполненности полей
+    private fun checkFields(locationInput: EditText, priceInput: EditText, nextButton: Button) {
+        val isLocationFilled = locationInput.text.toString().trim().isNotEmpty()
+        val isPriceValid = priceInput.text.toString().trim().isNotEmpty() &&
+                priceInput.text.toString().all { it.isDigit() }
+
+        if (isLocationFilled && isPriceValid) {
+            enableButton(nextButton)
+        } else {
+            disableButton(nextButton)
         }
     }
     // Метод для отключения и перекраски кнопки в серый

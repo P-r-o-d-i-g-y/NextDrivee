@@ -39,6 +39,7 @@ class AddCar2 : AppCompatActivity() {
         }
 
         val carLocation = intent.getStringExtra("car_location")
+        val carPrice = intent.getIntExtra("car_price", 0)
 
         // Инициализация полей ввода
         yearInput = findViewById(R.id.year_input)
@@ -102,11 +103,12 @@ class AddCar2 : AppCompatActivity() {
                 val intent = Intent(this, CarPhotos::class.java)
                 // Собираем данные из полей
                 intent.putExtra("car_location", carLocation)
+                intent.putExtra("car_price", carPrice)
                 intent.putExtra("year", yearInput.text.toString().trim())
                 intent.putExtra("brand", brandInput.text.toString().trim())
                 intent.putExtra("name", nameInput.text.toString().trim())
                 intent.putExtra("gearbox", gearboxSpinner.selectedItem.toString())
-                intent.putExtra("mileage", mileageInput.text.toString().trim())
+                intent.putExtra("fuel", mileageInput.text.toString().trim())
                 intent.putExtra("description", descriptionInput.text.toString().trim())
                 startActivity(intent)
             } else {

@@ -75,8 +75,6 @@
 
 
 
-
-        <!-- Электронная почта -->
         <TextView
             android:id="@+id/email"
             android:layout_width="match_parent"
@@ -104,9 +102,31 @@
             android:imeOptions="actionDone"
             />
 
-        <!-- Пароль -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="20dp"
+            android:text="Цена аренды в день"
+            android:textColor="#404040"
+            android:textSize="16sp" />
 
-        <!-- Пароль повтор -->
+        <EditText
+            android:id="@+id/price_input"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Введите цену (₽)"
+            android:inputType="textEmailAddress"
+            android:autofillHints="emailAddress"
+            android:padding="10dp"
+            android:textColorHint="#667085"
+            android:textSize="18sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:imeOptions="actionDone"
+            />
 
     </LinearLayout>
 
