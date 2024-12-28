@@ -50,6 +50,7 @@ class Bookings : AppCompatActivity() {
         bookingAdapter = BookingAdapter(bookingList) { booking, carId ->
             val intent = Intent(this, BookingCar::class.java).apply {
                 putExtra("car_id", carId)
+                putExtra("rental_id", booking.rentalId)
                 putExtra("car_name", booking.carName)
                 putExtra("car_brand", booking.carBrand)
                 putExtra("booking_details", booking.bookingDetails)
@@ -99,7 +100,8 @@ class Bookings : AppCompatActivity() {
                     carBrand = getCarBrandById(rental.carId),
                     bookingDetails = rental.startDate,
                     bookingStatus = rental.status,  // Используем статус напрямую из базы
-                    carId = rental.carId
+                    carId = rental.carId,
+                    rentalId = rental.rentalId
                 )
             }
 
