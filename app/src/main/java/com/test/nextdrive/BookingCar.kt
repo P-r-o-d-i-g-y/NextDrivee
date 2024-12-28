@@ -1,6 +1,7 @@
 package com.test.nextdrive
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -127,8 +128,22 @@ class BookingCar : AppCompatActivity() {
 
                 bookingIdTextView.text = "Бронирование #${String.format("%06d", rental?.rentalId ?: 0)}"
 
-                val imageResId = car?.photo1?.let { getImageResId(it) } ?: R.drawable.iris
-                carImageView.setImageResource(imageResId)
+                val photo = car?.photo1
+
+                if (!photo.isNullOrEmpty()) {
+                    try {
+                        val resId = resources.getIdentifier(photo, "drawable", packageName)
+                        if (resId != 0) {
+                            carImageView.setImageResource(resId)  // Drawable ресурс
+                        } else {
+                            carImageView.setImageURI(Uri.parse(photo))  // Uri
+                        }
+                    } catch (e: Exception) {
+                        carImageView.setImageResource(R.drawable.iris)  // Заглушка
+                    }
+                } else {
+                    carImageView.setImageResource(R.drawable.iris)
+                }
 
                 if (rental != null) {
                     rentalId = rental.rentalId
