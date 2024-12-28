@@ -83,6 +83,20 @@ class DetailsFragment : Fragment() {
         val isFavoriteFromArgs = arguments?.getBoolean("is_favorite", false) ?: false
         var isFavorite = isFavoriteFromArgs  // Сохраняем начальное состояние
 
+        val carLocationTextView: TextView = view.findViewById(R.id.car_location)
+        carLocationTextView.text = "Загрузка местоположения..."
+
+        CoroutineScope(Dispatchers.IO).launch {
+            val db = AppDatabase.getDatabase(requireContext())
+            val carDao = db.getCarDao()
+            val location = carDao.getCarLocationById(carId) ?: "Не указано"
+
+            CoroutineScope(Dispatchers.Main).launch {
+                carLocationTextView.text = location
+            }
+        }
+
+
         // Устанавливаем начальное состояние сердечка
         heartButton.setImageResource(
             if (isFavorite) R.drawable.heart_mark_fill else R.drawable.heart_mark

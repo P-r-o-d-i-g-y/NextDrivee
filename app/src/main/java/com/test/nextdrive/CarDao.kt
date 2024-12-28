@@ -26,4 +26,7 @@ interface CarDao {
     @Query("SELECT * FROM cars WHERE id IN (:carIds)")
     fun getCarsByIds(carIds: List<Int>): List<CarEntity>
 
+    @Query("SELECT location FROM cars WHERE id = :carId")
+    fun getCarLocationById(carId: Int): String?
+
 }

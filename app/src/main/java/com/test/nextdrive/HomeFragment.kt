@@ -87,7 +87,18 @@ class HomeFragment : Fragment() {
                     arguments = Bundle().apply {
                         putString("car_name", car.name)
                         putString("car_details", car.details)
-                        //putInt("car_image", car.imageResId)
+                        when (car.imageResId) {
+                            is Int -> putInt("car_image", car.imageResId)
+                            is Uri -> putParcelable("car_image", car.imageResId)
+                        }
+                        // Передаем остальные изображения как в BookmarksFragment
+                        car.images.forEachIndexed { index, res ->
+                            when (res) {
+                                is Int -> putInt("car_image${index + 1}", res)
+                                is Uri -> putParcelable("car_image${index + 1}", res)
+                            }
+                        }
+                        putInt("car_id", car.id)  // Добавляем car_id для проверки
                         putInt("car_price", car.price)
                     }
                 }
