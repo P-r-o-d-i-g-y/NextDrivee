@@ -55,7 +55,13 @@ class DetailsFragment : Fragment() {
                 it.getParcelable<Uri>("car_image3") ?: it.getInt("car_image3", 0),
                 it.getParcelable<Uri>("car_image4") ?: it.getInt("car_image4", 0),
                 it.getParcelable<Uri>("car_image5") ?: it.getInt("car_image5", 0)
-            ).filterNotNull()  // Убираем null
+            ).filter { image ->
+                when (image) {
+                    is Int -> image != 0  // Убираем заглушки (0)
+                    is Uri -> image.toString().isNotEmpty()  // Убираем пустые Uri
+                    else -> false
+                }
+            }
 
 
 

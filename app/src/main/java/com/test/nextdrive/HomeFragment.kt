@@ -67,13 +67,19 @@ class HomeFragment : Fragment() {
 
         // Инициализация адаптера
         carAdapter = CarAdapter(
-            allCars,
+            listOf(),// Пустой список на старте
             onBookClick = { car ->
-                val intent = Intent(requireContext(), Checkout::class.java)
-                intent.putExtra("car_name", car.name)
-                intent.putExtra("car_details", car.details)
-                //intent.putExtra("car_image", car.imageResId)
-                intent.putExtra("car_price", car.price)
+                val intent = Intent(requireContext(), Checkout::class.java).apply {
+                    putExtra("car_name", car.name)
+                    putExtra("car_details", car.details)
+                    putExtra("car_price", car.price)
+                    putExtra("car_id", car.id)
+
+                    when (car.imageResId) {
+                        is Int -> putExtra("car_image", car.imageResId as Int)
+                        is Uri -> putExtra("car_image_uri", (car.imageResId as Uri).toString())
+                    }
+                }
                 startActivity(intent)
             },
             onDetailsClick = { car ->
@@ -122,11 +128,15 @@ class HomeFragment : Fragment() {
             val carList = carsFromDb.map { carEntity ->
                 val carImages = mutableListOf<Any>()
 
-                carEntity.photo1?.let { carImages.add(getImageResId(it)) }
-                carEntity.photo2?.let { carImages.add(getImageResId(it)) }
-                carEntity.photo3?.let { carImages.add(getImageResId(it)) }
-                carEntity.photo4?.let { carImages.add(getImageResId(it)) }
-                carEntity.photo5?.let { carImages.add(getImageResId(it)) }
+                listOf(
+                    carEntity.photo1,
+                    carEntity.photo2,
+                    carEntity.photo3,
+                    carEntity.photo4,
+                    carEntity.photo5
+                ).filterNotNull().forEach { photo ->
+                    carImages.add(getImageResId(photo))
+                }
 
                 Car(
                     id = carEntity.id,
@@ -144,40 +154,40 @@ class HomeFragment : Fragment() {
 
             allCars = carList
             CoroutineScope(Dispatchers.Main).launch {
-                carAdapter.updateList(carList)
+                carAdapter.updateList(carList) // Только обновляем список
             }
 
-            // Обновляем адаптер в главном потоке
-            CoroutineScope(Dispatchers.Main).launch {
-                carAdapter = CarAdapter(
-                    carList,
-                    onBookClick = { car ->
-                        val intent = Intent(requireContext(), Checkout::class.java)
-                        intent.putExtra("car_id", car.id)
-                        intent.putExtra("car_name", car.name)
-                        intent.putExtra("car_details", car.details)
-                        //intent.putExtra("car_image", car.imageResId)
-                        intent.putExtra("car_price", car.price)
-                        startActivity(intent)
-                    },
-                    onDetailsClick = { car ->
-                        val fragment = DetailsFragment.newInstance(
-                            param1 = "param1",
-                            param2 = "param2",
-                            carId = car.id,
-                            carName = "${car.name} (${car.year})",
-                            carDetails = car.description,
-                            carPrice = car.price,
-                            carImages = car.images  // Передаем все фото
-                        )
-                        parentFragmentManager.beginTransaction()
-                            .replace(R.id.fragment_container, fragment)
-                            .addToBackStack(null)
-                            .commit()
-                    }
-                )
-                carRecyclerView.adapter = carAdapter
-            }
+//            // Обновляем адаптер в главном потоке
+//            CoroutineScope(Dispatchers.Main).launch {
+//                carAdapter = CarAdapter(
+//                    carList,
+//                    onBookClick = { car ->
+//                        val intent = Intent(requireContext(), Checkout::class.java)
+//                        intent.putExtra("car_id", car.id)
+//                        intent.putExtra("car_name", car.name)
+//                        intent.putExtra("car_details", car.details)
+//                        //intent.putExtra("car_image", car.imageResId)
+//                        intent.putExtra("car_price", car.price)
+//                        startActivity(intent)
+//                    },
+//                    onDetailsClick = { car ->
+//                        val fragment = DetailsFragment.newInstance(
+//                            param1 = "param1",
+//                            param2 = "param2",
+//                            carId = car.id,
+//                            carName = "${car.name} (${car.year})",
+//                            carDetails = car.description,
+//                            carPrice = car.price,
+//                            carImages = car.images  // Передаем все фото
+//                        )
+//                        parentFragmentManager.beginTransaction()
+//                            .replace(R.id.fragment_container, fragment)
+//                            .addToBackStack(null)
+//                            .commit()
+//                    }
+//                )
+//                carRecyclerView.adapter = carAdapter
+//            }
         }
     }
 

@@ -52,7 +52,11 @@ class BookmarksFragment : Fragment() {
                     putExtra("car_id", car.id)
                     putExtra("car_name", car.name)
                     putExtra("car_details", car.details)
-                    //putExtra("car_image", car.imageResId)
+                    // Проверяем тип car.imageResId
+                    when (car.imageResId) {
+                        is Int -> putExtra("car_image", car.imageResId as Int)
+                        is Uri -> putExtra("car_image_uri", car.imageResId.toString())  // Сохраняем Uri как строку
+                    }
                     putExtra("car_price", car.price)
                 }
                 startActivity(intent)
@@ -62,16 +66,20 @@ class BookmarksFragment : Fragment() {
                     arguments = Bundle().apply {
                         putString("car_name", "${car.name} (${car.year})")
                         putString("car_details", car.description)
-                        //putInt("car_image", car.imageResId)
+                        when (car.imageResId) {
+                            is Int -> putInt("car_image", car.imageResId)
+                            is Uri -> putParcelable("car_image", car.imageResId)
+                        }
                         putInt("car_price", car.price)
                         putInt("car_id", car.id)  // Добавляем car_id для проверки
                         putBoolean("is_favorite", car.isFavorite)
 
-                        // Передаем список всех изображений
-                        car.images.forEachIndexed { index, res  ->
+
+                        // Передаем остальные изображения
+                        car.images.forEachIndexed { index, res ->
                             when (res) {
-                                is Int -> arguments?.putInt("car_image${index + 1}", res)
-                                is Uri -> arguments?.putString("car_image${index + 1}", res.toString())  // Сохраняем Uri как строку
+                                is Int -> putInt("car_image${index + 1}", res)
+                                is Uri -> putParcelable("car_image${index + 1}", res)
                             }
                         }
                     }
@@ -104,13 +112,13 @@ class BookmarksFragment : Fragment() {
 
                 // Преобразуем CarEntity в Car
                 val favouriteCars = carEntities.map { carEntity ->
-                    val carImages = mutableListOf<Any>()
-                    carEntity.photo1?.let { carImages.add(getImageResId(it)) }
-                    carEntity.photo2?.let { carImages.add(getImageResId(it)) }
-                    carEntity.photo3?.let { carImages.add(getImageResId(it)) }
-                    carEntity.photo4?.let { carImages.add(getImageResId(it)) }
-                    carEntity.photo5?.let { carImages.add(getImageResId(it)) }
-
+                    val carImages = listOfNotNull(
+                    carEntity.photo1?.let { getImageResId(it) },
+                    carEntity.photo2?.let { getImageResId(it) },
+                    carEntity.photo3?.let { getImageResId(it) },
+                    carEntity.photo4?.let { getImageResId(it) },
+                    carEntity.photo5?.let { getImageResId(it) }
+                    )
                     // Проверяем избранное состояние
                     val isFavorite = favoriteDao.isFavorite(getCurrentUserId(), carEntity.id) != null
 

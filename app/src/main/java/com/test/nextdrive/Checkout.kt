@@ -12,6 +12,7 @@ import android.widget.Button
 import android.widget.TextView
 import android.app.DatePickerDialog
 import android.content.Context
+import android.net.Uri
 import android.widget.Toast
 import java.util.*
 import java.text.SimpleDateFormat
@@ -150,7 +151,18 @@ class Checkout : AppCompatActivity() {
                     carBrandTextView.text = car.brand
                     carPriceTextView2.text = "${car.price}₽/день"
                     carPriceTextView.text = "${car.price}₽ в день"
-                    carImageView.setImageResource(getImageResId(car.photo1))
+
+                    // Получаем car_image из Intent
+                    val carImageResId = intent.getIntExtra("car_image", -1)
+                    val carImageUri = intent.getStringExtra("car_image_uri")
+
+                    if (carImageUri != null) {
+                        carImageView.setImageURI(Uri.parse(carImageUri))  // Устанавливаем Uri как изображение
+                    } else if (carImageResId != -1) {
+                        carImageView.setImageResource(carImageResId)  // Устанавливаем drawable по ID
+                    } else {
+                        carImageView.setImageResource(R.drawable.iris)  // Заглушка, если ничего нет
+                    }
                 }
             } else {
                 runOnUiThread {
