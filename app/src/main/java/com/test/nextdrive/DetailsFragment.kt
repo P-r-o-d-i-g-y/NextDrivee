@@ -173,7 +173,11 @@ class DetailsFragment : Fragment() {
                 putExtra("car_id", carId)
                 putExtra("car_name", carName)
                 putExtra("car_details", carDetails)
-                //putExtra("car_image", carImages[0])
+                val firstImage = carImages[0]
+                when (firstImage) {
+                    is Int -> putExtra("car_image", firstImage)  // Int (drawable ресурс)
+                    is Uri -> putExtra("car_image_uri", firstImage.toString())  // Uri (путь к файлу)
+                }
                 putExtra("car_price", carPrice)
             }
             startActivity(intent)
